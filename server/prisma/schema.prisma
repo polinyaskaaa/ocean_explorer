@@ -51,9 +51,23 @@ model Creature {
   updatedAt   DateTime      @updatedAt
   questions   Question[]
   attempts    QuizAttempt[]
+  oceans      Ocean[]
 
   @@index([depth])
   @@map("creatures")
+}
+
+model Ocean {
+  id           String     @id @default(uuid())
+  slug         String     @unique
+  name         String
+  description  String
+  deepestPoint String
+  maxDepth     Int
+  sortOrder    Int        @default(0)
+  creatures    Creature[]
+
+  @@map("oceans")
 }
 
 model Question {
