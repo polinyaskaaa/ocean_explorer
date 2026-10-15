@@ -1,7 +1,10 @@
 import { Prisma } from '@prisma/client';
 import { HttpError } from '../../lib/http-error';
 import { prisma } from '../../lib/prisma';
+import { findOceansBySlugs } from '../oceans/oceans.service';
 import type { CreateCreatureInput, UpdateCreatureInput } from './creatures.schemas';
+
+const oceanSlugs = { select: { slug: true }, orderBy: { sortOrder: 'asc' } } satisfies Prisma.Creature$oceansArgs;
 
 const publicSelect = {
   id: true,
@@ -16,64 +19,103 @@ const publicSelect = {
   imageUrl: true,
   depth: true,
   motion: true,
+  oceans: oceanSlugs,
   _count: { select: { questions: true } },
 } satisfies Prisma.CreatureSelect;
 
-export async function listCreatures() {
+const adminInclude = {
+  questions: { orderBy: { createdAt: 'asc' } },
+  oceans: oceanSlugs,
+} satisfies Prisma.CreatureInclude;
+
+type PublicRow = Prisma.CreatureGetPayload<{ select: typeof publicSelect }>;
+type AdminRow = Prisma.CreatureGetPayload<{ include: typeof adminInclude }>;
+
+function toPublic({ _count, oceans, ...creature }: PublicRow) {
+  return { ...creature, oceans: oceans.map((o) => o.slug), questionCount: _count.questions };
+}
+
+function toAdmin({ oceans, ...creature }: AdminRow) {
+  return { ...creature, oceans: oceans.map((o) => o.slug) };
+}
+
+export async function listCreatures(oceanSlug?: string) {
+  if (oceanSlug) {
+    const exists = await prisma.ocean.count({ where: { slug: oceanSlug } });
+    if (!exists) throw HttpError.notFound('Океан не знайдено');
+  }
+
   const creatures = await prisma.creature.findMany({
+    where: oceanSlug ? { oceans: { some: { slug: oceanSlug } } } : undefined,
     orderBy: { depth: 'asc' },
     select: publicSelect,
   });
 
-  return creatures.map(({ _count, ...creature }) => ({
-    ...creature,
-    questionCount: _count.questions,
-  }));
+  return creatures.map(toPublic);
 }
 
 export async function getCreature(id: string) {
   const creature = await prisma.creature.findUnique({ where: { id }, select: publicSelect });
   if (!creature) throw HttpError.notFound('Мешканця не знайдено');
-
-  const { _count, ...rest } = creature;
-  return { ...rest, questionCount: _count.questions };
+  return toPublic(creature);
 }
 
 export async function getCreatureForAdmin(id: string) {
-  const creature = await prisma.creature.findUnique({
-    where: { id },
-    include: { questions: { orderBy: { createdAt: 'asc' } } },
-  });
+  const creature = await prisma.creature.findUnique({ where: { id }, include: adminInclude });
   if (!creature) throw HttpError.notFound('Мешканця не знайдено');
-  return creature;
+  return toAdmin(creature);
 }
 
 export async function listCreaturesForAdmin() {
-  return prisma.creature.findMany({
-    orderBy: { depth: 'asc' },
-    include: { questions: { orderBy: { createdAt: 'asc' } } },
-  });
+  const creatures = await prisma.creature.findMany({ orderBy: { depth: 'asc' }, include: adminInclude });
+  return creatures.map(toAdmin);
+}
+
+/**
+ * Мешканець має бути досяжним у кожному з обраних океанів: глибина його появи не може
+ * перевищувати найглибшу точку жодного з них, інакше в цьому океані він опиниться «під дном».
+ */
+async function resolveOceans(slugs: string[], depth: number) {
+  const oceans = await findOceansBySlugs(slugs);
+  const tooShallow = oceans.filter((ocean) => depth > ocean.maxDepth);
+
+  if (tooShallow.length) {
+    const list = tooShallow.map((ocean) => `${ocean.name} — до ${ocean.maxDepth} м`).join('; ');
+    const message = `Глибина ${depth} м недосяжна в обраних океанах (${list})`;
+    throw HttpError.badRequest(message, { depth: [message] });
+  }
+
+  return oceans.map((ocean) => ({ slug: ocean.slug }));
 }
 
 export async function createCreature(input: CreateCreatureInput) {
-  const { questions, latinName, ...fields } = input;
+  const { questions, latinName, oceans, ...fields } = input;
+  const connect = await resolveOceans(oceans, fields.depth);
 
-  return prisma.creature.create({
+  const creature = await prisma.creature.create({
     data: {
       ...fields,
       latinName: latinName || null,
+      oceans: { connect },
       questions: questions?.length ? { create: questions } : undefined,
     },
-    include: { questions: true },
+    include: adminInclude,
   });
+
+  return toAdmin(creature);
 }
 
 export async function updateCreature(id: string, input: UpdateCreatureInput) {
-  await getCreatureForAdmin(id);
+  const current = await getCreatureForAdmin(id);
 
-  const { questions, latinName, ...fields } = input;
+  const { questions, latinName, oceans, ...fields } = input;
 
-  return prisma.$transaction(async (tx) => {
+  const nextDepth = fields.depth ?? current.depth;
+  const nextOceans = oceans ?? current.oceans;
+  const oceanLinks =
+    oceans !== undefined || fields.depth !== undefined ? await resolveOceans(nextOceans, nextDepth) : null;
+
+  const creature = await prisma.$transaction(async (tx) => {
     if (questions) {
       await tx.question.deleteMany({ where: { creatureId: id } });
       await tx.question.createMany({
@@ -83,10 +125,16 @@ export async function updateCreature(id: string, input: UpdateCreatureInput) {
 
     return tx.creature.update({
       where: { id },
-      data: latinName === undefined ? fields : { ...fields, latinName: latinName || null },
-      include: { questions: { orderBy: { createdAt: 'asc' } } },
+      data: {
+        ...fields,
+        ...(latinName === undefined ? {} : { latinName: latinName || null }),
+        ...(oceans === undefined || !oceanLinks ? {} : { oceans: { set: oceanLinks } }),
+      },
+      include: adminInclude,
     });
   });
+
+  return toAdmin(creature);
 }
 
 export async function deleteCreature(id: string) {
