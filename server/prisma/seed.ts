@@ -1,7 +1,7 @@
 import { Role } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { prisma } from '../src/lib/prisma';
-import { seedCreatures, type SeedCreature } from './seed-data';
+import { seedCreatures, seedOceans, type SeedCreature } from './seed-data';
 
 interface BuiltQuestion {
   text: string;
@@ -61,7 +61,13 @@ async function main() {
   console.log('Очищення попередніх даних...');
   await prisma.quizAttempt.deleteMany();
   await prisma.creature.deleteMany();
+  await prisma.ocean.deleteMany();
   await prisma.user.deleteMany();
+
+  console.log('Створення океанів...');
+  for (const [sortOrder, ocean] of seedOceans.entries()) {
+    await prisma.ocean.create({ data: { ...ocean, sortOrder } });
+  }
 
   console.log('Створення користувачів...');
   const [admin, diver] = await Promise.all([
@@ -102,12 +108,18 @@ async function main() {
         imageUrl: creature.imageUrl,
         depth: creature.depth,
         motion: creature.motion,
+        oceans: { connect: creature.oceans.map((slug) => ({ slug })) },
         questions: { create: questions },
       },
     });
   }
 
   console.log('\nБазу заповнено:');
+  console.log(`  океанів:   ${seedOceans.length}`);
+  for (const ocean of seedOceans) {
+    const count = seedCreatures.filter((c) => c.oceans.includes(ocean.slug)).length;
+    console.log(`    ${ocean.name} — видів: ${count}`);
+  }
   console.log(`  мешканців: ${seedCreatures.length}`);
   console.log(`  питань:    ${questionCount} (по ${questionCount / seedCreatures.length} на мешканця)`);
   console.log('\nТестові акаунти:');
