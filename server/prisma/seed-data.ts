@@ -6,6 +6,60 @@ export interface SeedCustomQuestion {
 
 export type SeedMotion = 'GLIDE' | 'PULSE' | 'UNDULATE' | 'DART' | 'DRIFT';
 
+export type OceanSlug = 'pacific' | 'atlantic' | 'indian' | 'southern' | 'arctic';
+
+export interface SeedOcean {
+  slug: OceanSlug;
+  name: string;
+  description: string;
+  deepestPoint: string;
+  maxDepth: number;
+}
+
+/** Порядок масиву — порядок показу океанів у списку. */
+export const seedOceans: SeedOcean[] = [
+  {
+    slug: 'pacific',
+    name: 'Тихий океан',
+    description:
+      'Найбільший і найглибший океан: він займає майже третину поверхні Землі. У Маріанській западині дно лежить глибше, ніж Еверест здіймається над морем.',
+    deepestPoint: 'Безодня Челленджера, Маріанська западина',
+    maxDepth: 10994,
+  },
+  {
+    slug: 'atlantic',
+    name: 'Атлантичний океан',
+    description:
+      'Другий за розміром океан. Гольфстрім несе теплу воду до берегів Європи, а Пуерто-Риканський жолоб опускається на понад 8 км.',
+    deepestPoint: 'Пуерто-Риканський жолоб',
+    maxDepth: 8376,
+  },
+  {
+    slug: 'indian',
+    name: 'Індійський океан',
+    description:
+      'Найтепліший океан планети: коралові рифи, мусонні течії та латимерії — «живі викопні» риби біля берегів Африки.',
+    deepestPoint: 'Зондський жолоб',
+    maxDepth: 7290,
+  },
+  {
+    slug: 'southern',
+    name: 'Південний океан',
+    description:
+      'Крижане кільце довкола Антарктиди. Тут тече найпотужніша течія Землі, а у воді кишить криль — їжа для китів, тюленів і пінгвінів.',
+    deepestPoint: 'Південно-Сандвічев жолоб',
+    maxDepth: 7434,
+  },
+  {
+    slug: 'arctic',
+    name: 'Північний Льодовитий океан',
+    description:
+      'Найменший і найхолодніший океан, більшу частину року вкритий кригою. Дім нарвалів, білух і гренландських акул.',
+    deepestPoint: 'Западина Моллой',
+    maxDepth: 5550,
+  },
+];
+
 export interface SeedCreature {
   name: string;
   latinName: string;
@@ -18,6 +72,7 @@ export interface SeedCreature {
   imageUrl: string;
   depth: number;
   motion: SeedMotion;
+  oceans: OceanSlug[];
   custom: SeedCustomQuestion[];
 }
 
@@ -35,6 +90,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/dolphin.svg',
     depth: 10,
     motion: 'GLIDE',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Який спосіб орієнтації афаліна використовує, щоб «бачити» здобич у каламутній воді?',
@@ -71,6 +127,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/sea-turtle.svg',
     depth: 40,
     motion: 'GLIDE',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Чому зелену черепаху назвали «зеленою»?',
@@ -107,6 +164,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/jellyfish.svg',
     depth: 90,
     motion: 'PULSE',
+    oceans: ['atlantic', 'arctic'],
     custom: [
       {
         text: 'Яких органів немає у волосистої ціанеї?',
@@ -143,6 +201,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/white-shark.svg',
     depth: 160,
     motion: 'GLIDE',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Що таке ампули Лоренціні у білої акули?',
@@ -179,6 +238,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/mola-mola.svg',
     depth: 320,
     motion: 'DRIFT',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Який рекорд серед хребетних належить рибі-місяцю?',
@@ -215,6 +275,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/lanternfish.svg',
     depth: 600,
     motion: 'DART',
+    oceans: ['pacific', 'atlantic', 'indian', 'southern'],
     custom: [
       {
         text: 'Як називаються органи, якими світиться ліхтарна риба?',
@@ -251,6 +312,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/blobfish.svg',
     depth: 1100,
     motion: 'DRIFT',
+    oceans: ['pacific'],
     custom: [
       {
         text: 'Чому риба-крапля має «сумний» вигляд на фотографіях?',
@@ -287,6 +349,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/giant-squid.svg',
     depth: 1400,
     motion: 'UNDULATE',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Чим уславилися очі гігантського кальмара?',
@@ -323,6 +386,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/sperm-whale.svg',
     depth: 1800,
     motion: 'GLIDE',
+    oceans: ['pacific', 'atlantic', 'indian', 'southern'],
     custom: [
       {
         text: 'Що міститься у величезній голові кашалота?',
@@ -359,6 +423,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/vampire-squid.svg',
     depth: 2400,
     motion: 'PULSE',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Що викидає пекельний вампір замість чорнила?',
@@ -395,6 +460,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/anglerfish.svg',
     depth: 3200,
     motion: 'DRIFT',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Завдяки чому світиться «ліхтар» вудильника?',
@@ -431,6 +497,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/flying-fish.svg',
     depth: 5,
     motion: 'DART',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Навіщо летючій рибі такі великі грудні плавці?',
@@ -467,6 +534,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/seahorse.svg',
     depth: 25,
     motion: 'DRIFT',
+    oceans: ['atlantic'],
     custom: [
       {
         text: 'Хто виношує потомство у морських коників?',
@@ -503,6 +571,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/octopus.svg',
     depth: 55,
     motion: 'UNDULATE',
+    oceans: ['atlantic'],
     custom: [
       {
         text: 'Де розташована більшість нейронів восьминога?',
@@ -539,6 +608,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/orca.svg',
     depth: 75,
     motion: 'GLIDE',
+    oceans: ['pacific', 'atlantic', 'indian', 'southern', 'arctic'],
     custom: [
       {
         text: 'До якої родини належить косатка?',
@@ -575,6 +645,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/manta.svg',
     depth: 130,
     motion: 'GLIDE',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Чим живиться манта?',
@@ -611,6 +682,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/tuna.svg',
     depth: 220,
     motion: 'DART',
+    oceans: ['atlantic'],
     custom: [
       {
         text: 'Чим тунець відрізняється від більшості риб?',
@@ -647,6 +719,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/swordfish.svg',
     depth: 520,
     motion: 'DART',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Навіщо рибі-меч її «меч»?',
@@ -683,6 +756,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/viperfish.svg',
     depth: 800,
     motion: 'UNDULATE',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Чому зуби риби-гадюки видно зовні?',
@@ -719,6 +793,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/giant-isopod.svg',
     depth: 1600,
     motion: 'DRIFT',
+    oceans: ['atlantic'],
     custom: [
       {
         text: 'На кого схожий гігантський ізопод?',
@@ -755,6 +830,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/pelican-eel.svg',
     depth: 2000,
     motion: 'UNDULATE',
+    oceans: ['pacific', 'atlantic', 'indian'],
     custom: [
       {
         text: 'Чим мішкорот схожий на пелікана?',
@@ -791,6 +867,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/atolla.svg',
     depth: 2800,
     motion: 'PULSE',
+    oceans: ['pacific', 'atlantic', 'indian', 'southern'],
     custom: [
       {
         text: 'Навіщо атола спалахує світлом під час нападу?',
@@ -827,6 +904,7 @@ export const seedCreatures: SeedCreature[] = [
     imageUrl: '/creatures/greenland-shark.svg',
     depth: 3600,
     motion: 'GLIDE',
+    oceans: ['atlantic', 'arctic'],
     custom: [
       {
         text: 'Скільки живе гренландська полярна акула?',

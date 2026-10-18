@@ -1,6 +1,8 @@
 import { Motion } from '@prisma/client';
 import { z } from 'zod';
 
+export const MAX_DIVE_DEPTH = 11000;
+
 export const questionInputSchema = z.object({
   text: z.string().trim().min(5, 'Питання занадто коротке').max(300),
   options: z
@@ -29,12 +31,24 @@ export const createCreatureSchema = z.object({
     .refine((v) => /^https?:\/\//.test(v) || v.startsWith('/'), {
       message: 'Вкажіть URL (http/https) або локальний шлях, що починається з «/»',
     }),
-  depth: z.number().int().min(0, 'Глибина не може бути від’ємною').max(4000, 'Максимальна глибина MVP 1 — 4000 м'),
+  depth: z
+    .number()
+    .int()
+    .min(0, 'Глибина не може бути від’ємною')
+    .max(MAX_DIVE_DEPTH, `Глибина не може перевищувати ${MAX_DIVE_DEPTH} м`),
+  oceans: z
+    .array(z.string().trim().min(1).max(40))
+    .min(1, 'Оберіть щонайменше один океан')
+    .max(10),
   motion: z.nativeEnum(Motion).optional(),
   questions: z.array(questionInputSchema).max(20).optional(),
 });
 
 export const updateCreatureSchema = createCreatureSchema.partial();
+
+export const listCreaturesQuerySchema = z.object({
+  ocean: z.string().trim().min(1).max(40).optional(),
+});
 
 export type QuestionInput = z.infer<typeof questionInputSchema>;
 export type CreateCreatureInput = z.infer<typeof createCreatureSchema>;

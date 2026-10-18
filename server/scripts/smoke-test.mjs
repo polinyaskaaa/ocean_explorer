@@ -140,6 +140,57 @@ const run = async () => {
   check('Прогрес повертає рахунок 1', progress.json?.user?.score === 1);
   check('Прогрес містить пройденого мешканця', progress.json?.completedCreatureIds?.includes(creature.id));
 
+  const oceans = await call('/oceans');
+  const oceanSlugs = (oceans.json?.oceans ?? []).map((o) => o.slug);
+  check('Список океанів містить 5 океанів', oceanSlugs.length === 5, oceanSlugs.join(','));
+  const pacific = oceans.json?.oceans?.find((o) => o.slug === 'pacific');
+  check('Тихий океан найглибший (> 10 км)', pacific?.maxDepth > 10000, String(pacific?.maxDepth));
+  check('Океан повертає перелік своїх видів', pacific?.creatureCount === pacific?.creatureIds?.length &&
+    pacific?.creatureCount > 0);
+
+  const oceanBySlug = await call('/oceans/arctic');
+  check('Океан за slug', oceanBySlug.status === 200 && oceanBySlug.json?.ocean?.slug === 'arctic');
+  const missingOcean = await call('/oceans/mars');
+  check('Невідомий океан → 404', missingOcean.status === 404, `status=${missingOcean.status}`);
+
+  const arcticCreatures = await call('/creatures?ocean=arctic');
+  check('Фільтр мешканців за океаном',
+    arcticCreatures.json?.creatures?.length > 0 &&
+    arcticCreatures.json.creatures.every((c) => c.oceans.includes('arctic')) &&
+    arcticCreatures.json.creatures.length < initialCount,
+    `${arcticCreatures.json?.creatures?.length} з ${initialCount}`);
+  const filterMissing = await call('/creatures?ocean=mars');
+  check('Фільтр за невідомим океаном → 404', filterMissing.status === 404, `status=${filterMissing.status}`);
+
+  const baseCreature = {
+    name: 'Тестова риба',
+    latinName: 'Testus fishus',
+    description: 'Створено автоматичним тестом для перевірки CRUD.',
+    diet: 'Тестові дані',
+    size: '1 м',
+    weight: '10 кг',
+    lifespan: '5 років',
+    habitat: 'Тестовий океан',
+    imageUrl: '/creatures/lanternfish.svg',
+    depth: 500,
+    oceans: ['atlantic'],
+  };
+
+  const noOceans = await call('/admin/creatures', {
+    method: 'POST', token: adminToken, body: { ...baseCreature, oceans: [] },
+  });
+  check('Мешканця без океану відхилено (400)', noOceans.status === 400, `status=${noOceans.status}`);
+
+  const unknownOcean = await call('/admin/creatures', {
+    method: 'POST', token: adminToken, body: { ...baseCreature, oceans: ['mars'] },
+  });
+  check('Невідомий океан у формі відхилено (400)', unknownOcean.status === 400, `status=${unknownOcean.status}`);
+
+  const belowFloor = await call('/admin/creatures', {
+    method: 'POST', token: adminToken, body: { ...baseCreature, depth: 6000, oceans: ['pacific', 'arctic'] },
+  });
+  check('Глибина нижче дна океану відхилена (400)', belowFloor.status === 400, `status=${belowFloor.status}`);
+
   const invalid = await call('/admin/creatures', {
     method: 'POST',
     token: adminToken,
@@ -151,16 +202,7 @@ const run = async () => {
     method: 'POST',
     token: adminToken,
     body: {
-      name: 'Тестова риба',
-      latinName: 'Testus fishus',
-      description: 'Створено автоматичним тестом для перевірки CRUD.',
-      diet: 'Тестові дані',
-      size: '1 м',
-      weight: '10 кг',
-      lifespan: '5 років',
-      habitat: 'Тестовий океан',
-      imageUrl: '/creatures/lanternfish.svg',
-      depth: 500,
+      ...baseCreature,
       questions: [
         { text: 'Тестове питання номер один?', options: ['А', 'Б', 'В', 'Г'], correctIndex: 2 },
         { text: 'Тестове питання номер два?', options: ['А', 'Б', 'В', 'Г'], correctIndex: 0 },
@@ -173,6 +215,22 @@ const run = async () => {
   check('Манера плавання за замовчуванням — GLIDE', created.json?.creature?.motion === 'GLIDE',
     String(created.json?.creature?.motion));
   const newId = created.json.creature.id;
+
+  const moveTooDeep = await call(`/admin/creatures/${newId}`, {
+    method: 'PUT', token: adminToken, body: { depth: 9000 },
+  });
+  check('Зміна глибини нижче дна поточного океану відхилена (400)', moveTooDeep.status === 400,
+    `status=${moveTooDeep.status}`);
+
+  const moved = await call(`/admin/creatures/${newId}`, {
+    method: 'PUT', token: adminToken, body: { oceans: ['arctic', 'southern'] },
+  });
+  check('Океани мешканця змінено', moved.status === 200 &&
+    moved.json?.creature?.oceans?.length === 2 && moved.json.creature.oceans.includes('arctic'),
+    JSON.stringify(moved.json?.creature?.oceans));
+  const inArctic = (await call('/creatures?ocean=arctic')).json.creatures.some((c) => c.id === newId);
+  const inAtlantic = (await call('/creatures?ocean=atlantic')).json.creatures.some((c) => c.id === newId);
+  check('Мешканець зʼявився в новому океані й зник зі старого', inArctic && !inAtlantic);
 
   const updated = await call(`/admin/creatures/${newId}`, {
     method: 'PUT',

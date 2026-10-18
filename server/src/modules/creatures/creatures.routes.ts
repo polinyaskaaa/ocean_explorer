@@ -1,14 +1,17 @@
 import { Router } from 'express';
 import { requireAdmin } from '../../middleware/auth';
 import { validateBody } from '../../middleware/validate';
-import { createCreatureSchema, updateCreatureSchema } from './creatures.schemas';
+import { HttpError } from '../../lib/http-error';
+import { createCreatureSchema, listCreaturesQuerySchema, updateCreatureSchema } from './creatures.schemas';
 import * as service from './creatures.service';
 
 export const creaturesRouter = Router();
 
-creaturesRouter.get('/', async (_req, res, next) => {
+creaturesRouter.get('/', async (req, res, next) => {
   try {
-    res.json({ creatures: await service.listCreatures() });
+    const query = listCreaturesQuerySchema.safeParse(req.query);
+    if (!query.success) throw HttpError.badRequest('Некоректний параметр океану');
+    res.json({ creatures: await service.listCreatures(query.data.ocean) });
   } catch (err) {
     next(err);
   }
