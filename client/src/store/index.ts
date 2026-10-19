@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import authReducer from './authSlice';
 import creaturesReducer from './creaturesSlice';
 import diveReducer from './diveSlice';
+import oceansReducer from './oceansSlice';
 import quizReducer from './quizSlice';
 
 export const store = configureStore({
@@ -9,6 +10,7 @@ export const store = configureStore({
     auth: authReducer,
     creatures: creaturesReducer,
     dive: diveReducer,
+    oceans: oceansReducer,
     quiz: quizReducer,
   },
 });

@@ -9,6 +9,7 @@ import './styles/ocean.css';
 import './styles/surface.css';
 import './styles/dive.css';
 import './styles/admin.css';
+import './styles/oceans.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

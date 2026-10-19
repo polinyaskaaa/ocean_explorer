@@ -37,9 +37,10 @@ export default function Header() {
       <nav className="header__nav">
         <NavLink
           to="/"
+          end
           className={({ isActive }) => `header__link ${isActive ? 'header__link--active' : ''}`}
         >
-          Занурення
+          Океани
         </NavLink>
 
         {user?.role === 'ADMIN' && (
