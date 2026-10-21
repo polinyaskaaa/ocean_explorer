@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { ApiError } from '../../api/client';
 import { adminApi } from '../../api/endpoints';
 import { formatDepth } from '../../lib/ocean';
-import { fetchCreatures } from '../../store/creaturesSlice';
-import { useAppDispatch } from '../../store/hooks';
+import { invalidateCreatures } from '../../store/creaturesSlice';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { fetchOceans } from '../../store/oceansSlice';
 import type { AdminCreature, CreaturePayload } from '../../types';
 import CreatureForm from './CreatureForm';
 
@@ -11,6 +12,8 @@ type Mode = { kind: 'list' } | { kind: 'create' } | { kind: 'edit'; creature: Ad
 
 export default function AdminPage() {
   const dispatch = useAppDispatch();
+  const oceans = useAppSelector((state) => state.oceans.items);
+  const oceanName = (slug: string) => oceans.find((ocean) => ocean.slug === slug)?.name.split(' ')[0] ?? slug;
   const [creatures, setCreatures] = useState<AdminCreature[]>([]);
   const [mode, setMode] = useState<Mode>({ kind: 'list' });
   const [loading, setLoading] = useState(true);
@@ -39,7 +42,8 @@ export default function AdminPage() {
     setNotice(message);
     setMode({ kind: 'list' });
     await load();
-    dispatch(fetchCreatures());
+    dispatch(invalidateCreatures());
+    dispatch(fetchOceans());
   };
 
   const handleSubmit = async (payload: CreaturePayload) => {
@@ -118,6 +122,7 @@ export default function AdminPage() {
                 <th />
                 <th>Назва</th>
                 <th>Глибина</th>
+                <th>Океани</th>
                 <th>Питань</th>
                 <th />
               </tr>
@@ -137,6 +142,13 @@ export default function AdminPage() {
                     )}
                   </td>
                   <td>{formatDepth(creature.depth)}</td>
+                  <td className="admin-table__oceans">
+                    {creature.oceans.map((slug) => (
+                      <span key={slug} className="ocean-tag" data-ocean={slug}>
+                        {oceanName(slug)}
+                      </span>
+                    ))}
+                  </td>
                   <td>
                     <span className={`badge ${creature.questions.length >= 10 ? 'badge--ok' : 'badge--warn'}`}>
                       {creature.questions.length}

@@ -6,7 +6,9 @@ import {
   type CreaturePayload,
   type Motion,
 } from '../../types';
-import { MAX_DEPTH } from '../../lib/ocean';
+import { useAppSelector } from '../../store/hooks';
+
+const MAX_DIVE_DEPTH = 11000;
 
 const RECOMMENDED_QUESTIONS = 10;
 const OPTIONS_PER_QUESTION = 4;
@@ -54,6 +56,16 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
     depth: creature?.depth ?? 100,
     motion: (creature?.motion ?? 'GLIDE') as Motion,
   });
+  const oceans = useAppSelector((state) => state.oceans.items);
+  const [oceanSlugs, setOceanSlugs] = useState<string[]>(() => creature?.oceans ?? []);
+
+  const selectedOceans = oceans.filter((ocean) => oceanSlugs.includes(ocean.slug));
+  const maxDepth = selectedOceans.length
+    ? Math.min(...selectedOceans.map((ocean) => ocean.maxDepth))
+    : MAX_DIVE_DEPTH;
+
+  const toggleOcean = (slug: string) =>
+    setOceanSlugs((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
   const [questions, setQuestions] = useState<QuestionDraft[]>(() => initialQuestions(creature));
   const [error, setError] = useState<string | null>(null);
 
@@ -87,6 +99,11 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
       return;
     }
 
+    if (oceanSlugs.length === 0) {
+      setError('Оберіть щонайменше один океан, де живе цей вид.');
+      return;
+    }
+
     if (filled.length > 0 && filled.length < MIN_QUESTIONS) {
       setError(`Питань має бути або жодного, або щонайменше ${MIN_QUESTIONS} — інакше квіз не збереться.`);
       return;
@@ -98,6 +115,7 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
       latinName: form.latinName.trim() || undefined,
       depth: Number(form.depth),
       motion: form.motion,
+      oceans: oceanSlugs,
       questions: filled.map((question) => ({
         text: question.text.trim(),
         options: question.options.map((option) => option.trim()),
@@ -136,13 +154,13 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
         </div>
 
         <div className="field">
-          <label htmlFor="depth">Глибина появи, м (0–{MAX_DEPTH})</label>
+          <label htmlFor="depth">Глибина появи, м (0–{maxDepth})</label>
           <input
             id="depth"
             type="number"
             required
             min={0}
-            max={MAX_DEPTH}
+            max={maxDepth}
             value={form.depth}
             onChange={(event) => setField('depth', event.target.value)}
           />
@@ -208,6 +226,27 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
           />
         </div>
       </div>
+
+      <fieldset className="field ocean-picker">
+        <legend>Океани</legend>
+        <div className="ocean-picker__options">
+          {oceans.map((ocean) => (
+            <label key={ocean.slug} className="ocean-picker__option">
+              <input
+                type="checkbox"
+                checked={oceanSlugs.includes(ocean.slug)}
+                onChange={() => toggleOcean(ocean.slug)}
+              />
+              {ocean.name}
+              <span className="muted">до {ocean.maxDepth.toLocaleString('uk-UA')} м</span>
+            </label>
+          ))}
+        </div>
+        <p className="form-hint" style={{ margin: 0 }}>
+          Вид зʼявиться під час занурення в кожному з позначених океанів, тому глибина не може
+          бути більшою за дно наймілкішого з них.
+        </p>
+      </fieldset>
 
       <div className="field">
         <label htmlFor="description">Опис</label>
