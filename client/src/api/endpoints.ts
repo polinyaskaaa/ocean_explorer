@@ -3,6 +3,7 @@ import type {
   AuthResponse,
   Creature,
   CreaturePayload,
+  Ocean,
   ProgressResponse,
   QuizResult,
   QuizSession,
@@ -20,8 +21,13 @@ export const authApi = {
   me: () => request<{ user: User }>('/auth/me'),
 };
 
+export const oceansApi = {
+  list: () => request<{ oceans: Ocean[] }>('/oceans', { auth: false }),
+};
+
 export const creaturesApi = {
-  list: () => request<{ creatures: Creature[] }>('/creatures', { auth: false }),
+  list: (oceanSlug: string) =>
+    request<{ creatures: Creature[] }>(`/creatures?ocean=${encodeURIComponent(oceanSlug)}`, { auth: false }),
 };
 
 export const quizApi = {

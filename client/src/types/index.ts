@@ -26,6 +26,17 @@ export interface User {
   score: number;
 }
 
+export interface Ocean {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  deepestPoint: string;
+  maxDepth: number;
+  creatureIds: string[];
+  creatureCount: number;
+}
+
 export interface Creature {
   id: string;
   name: string;
@@ -39,6 +50,7 @@ export interface Creature {
   imageUrl: string;
   depth: number;
   motion: Motion;
+  oceans: string[];
   questionCount: number;
 }
 
@@ -106,5 +118,6 @@ export interface CreaturePayload {
   imageUrl: string;
   depth: number;
   motion: Motion;
+  oceans: string[];
   questions: { text: string; options: string[]; correctIndex: number }[];
 }

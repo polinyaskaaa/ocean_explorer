@@ -1,0 +1,101 @@
+.oceans {
+  --ocean-accent: var(--accent);
+}
+
+[data-ocean='pacific'] {
+  --ocean-accent: #4fb4f0;
+}
+
+[data-ocean='atlantic'] {
+  --ocean-accent: #46d8e0;
+}
+
+[data-ocean='indian'] {
+  --ocean-accent: #5ee6c0;
+}
+
+[data-ocean='southern'] {
+  --ocean-accent: #a9c8ff;
+}
+
+[data-ocean='arctic'] {
+  --ocean-accent: #c7f0ff;
+}
+
+.oceans__head {
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+.oceans__head h1 {
+  margin-bottom: 8px;
+}
+
+.oceans__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ocean-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 20px 20px 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ocean-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--ocean-accent);
+  opacity: 0.8;
+}
+
+.ocean-card:hover,
+.ocean-card:focus-visible,
+.ocean-card--active {
+  border-color: var(--ocean-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.ocean-card__name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ocean-card__description {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.ocean-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--ocean-accent);
+}
+
+.ocean-card__progress {
+  color: var(--warning);
+}
