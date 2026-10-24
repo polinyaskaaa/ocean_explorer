@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Білуха">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d9e3"/>
+    </linearGradient>
+  </defs>
+  <path d="M352 150c14-10 26-22 34-36 4 16 0 30-10 42 10 10 16 24 14 40-12-14-24-26-38-34z" fill="#bccfdb"/>
+  <path d="M50 152c0-36 30-58 82-60 30-2 60 4 100 6 60 4 100 22 130 48-24 26-70 40-130 44-40 2-80 4-110 0-46-6-72-18-72-38z" fill="url(#g)"/>
+  <ellipse cx="92" cy="124" rx="36" ry="22" fill="#ffffff" opacity=".85"/>
+  <path d="M150 108c60 0 130 10 190 36" stroke="#d9e5ec" stroke-width="4" fill="none" opacity=".8"/>
+  <path d="M54 164c14 8 30 10 46 6" stroke="#9fb3c0" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M150 184c-6 18-2 32 10 42 4-14 12-22 24-26-12-6-22-10-34-16z" fill="#d0dee7"/>
+  <circle cx="104" cy="148" r="4.5" fill="#24313a"/>
+</svg>

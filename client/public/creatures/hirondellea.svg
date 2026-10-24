@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Бокоплав-хіронделея">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6ead8"/><stop offset="1" stop-color="#d8b48e"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#c89c74" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M98 126C72 98 46 88 18 92"/><path d="M100 138C68 128 40 132 14 148"/>
+  </g>
+  <g stroke="#c49a72" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M130 176l-10 40M160 186l-6 44M190 192v44M220 194l6 42M250 190l12 38M280 182l16 32"/>
+  </g>
+  <path d="M96 140c10-40 60-60 120-58 70 2 120 30 134 74 8 26-2 50-24 62-6-22-20-36-40-40-60-10-120 4-170-12-14-6-22-14-20-26z" fill="url(#g)"/>
+  <g stroke="#c29870" stroke-width="3" fill="none" opacity=".7">
+    <path d="M140 94c-4 30-2 58 6 84M180 86c-4 34-2 66 4 98M220 84c-2 36 0 70 6 104M260 92c0 34 2 66 8 94M298 108c2 28 2 52-2 76"/>
+  </g>
+  <path d="M120 100c40-14 110-14 170 10" stroke="#fff8ec" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>
+  <path d="M326 218c18 4 34 14 42 30-18-2-34-10-46-22z" fill="#d8b48e"/>
+  <ellipse cx="114" cy="128" rx="9" ry="12" fill="#7a3b2a"/>
+</svg>
