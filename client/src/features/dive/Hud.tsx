@@ -1,11 +1,13 @@
-import { MAX_DEPTH, formatDepth, formatPressure, formatTemperature, zoneAt } from '../../lib/ocean';
+import { formatDepth, formatPressure, formatTemperature } from '../../lib/ocean';
 import { useAppSelector } from '../../store/hooks';
+import { useCurrentOcean } from './OceanContext';
 
 export default function Hud() {
   const depth = useAppSelector((state) => state.dive.depth);
   const above = useAppSelector((state) => state.dive.above);
-  const zone = zoneAt(depth);
-  const progress = Math.min(100, (depth / MAX_DEPTH) * 100);
+  const { model } = useCurrentOcean();
+  const zone = model.zoneAt(depth);
+  const progress = Math.min(100, (depth / model.maxDepth) * 100);
 
   return (
     <aside className="hud" aria-live="polite">
@@ -18,7 +20,7 @@ export default function Hud() {
       </div>
       <div className="hud__row">
         <span className="hud__label">Температура</span>
-        <span className="hud__value">{formatTemperature(depth)}</span>
+        <span className="hud__value">{formatTemperature(model.temperatureAt(depth))}</span>
       </div>
       <div className="hud__row">
         <span className="hud__label">Тиск</span>

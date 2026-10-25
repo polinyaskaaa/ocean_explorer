@@ -1,7 +1,6 @@
-import { memo } from 'react';
-import { WATER_COLUMN_PX, waterColumnGradient } from '../../lib/ocean';
-
-const WATER_GRADIENT = waterColumnGradient();
+import { memo, useMemo } from 'react';
+import { WATER_COLUMN_PX } from '../../lib/ocean';
+import { useCurrentOcean } from './OceanContext';
 
 const BUBBLES = Array.from({ length: 18 }, (_, i) => ({
   left: (i * 37 + (i % 5) * 7) % 100,
@@ -29,13 +28,16 @@ const SPARKS = Array.from({ length: 14 }, (_, i) => ({
 }));
 
 function OceanBackground() {
+  const { model } = useCurrentOcean();
+  const waterGradient = useMemo(() => model.waterColumnGradient(), [model]);
+
   return (
     <div className="ocean" aria-hidden="true">
       <div className="ocean__water">
         <div
           className="ocean__column"
           data-water-column
-          style={{ height: WATER_COLUMN_PX, background: WATER_GRADIENT }}
+          style={{ height: WATER_COLUMN_PX, background: waterGradient }}
         />
       </div>
 

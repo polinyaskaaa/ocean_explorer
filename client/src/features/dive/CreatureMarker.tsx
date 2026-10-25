@@ -1,16 +1,18 @@
 import { memo } from 'react';
-import { creatureWidth, depthToProgress, formatDepth } from '../../lib/ocean';
+import { creatureWidth, formatDepth } from '../../lib/ocean';
 import type { Creature } from '../../types';
 
 interface Props {
   creature: Creature;
   index: number;
+  /** Частка шляху скролу (0–1), на якій мешканець має бути в центрі екрана. */
+  depthRatio: number;
   completed: boolean;
   onSelect: () => void;
 }
 
-function CreatureMarker({ creature, index, completed, onSelect }: Props) {
-  const ratio = depthToProgress(creature.depth);
+function CreatureMarker({ creature, index, depthRatio, completed, onSelect }: Props) {
+  const ratio = depthRatio;
 
   const horizontal = 30 + ((index * 41) % 44);
 

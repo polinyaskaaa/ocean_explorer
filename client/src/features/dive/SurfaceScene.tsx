@@ -24,7 +24,11 @@ const GULLS = [
   { top: 29, left: 63, scale: 0.85, duration: 29, delay: -17 },
 ];
 
-function SurfaceScene() {
+interface Props {
+  oceanName: string;
+}
+
+function SurfaceScene({ oceanName }: Props) {
   return (
     <section className="surface">
       <div className="surface__stage">
@@ -134,7 +138,7 @@ function SurfaceScene() {
         </div>
 
         <div className="surface__intro">
-          <p className="surface__eyebrow">Атлантичний океан · 0 м</p>
+          <p className="surface__eyebrow">{oceanName} · 0 м</p>
           <h1>Дослідження починається тут</h1>
           <p>
             Ви на палубі дослідницького катера. Гортайте вниз — і разом із камерою пірнете під

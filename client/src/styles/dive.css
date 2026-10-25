@@ -316,6 +316,26 @@
   color: rgba(255, 217, 138, 0.75);
 }
 
+.dive__floor-oceans {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dive__floor-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  text-shadow: none;
+}
+
+.dive__floor-links .btn {
+  background: rgba(4, 16, 32, 0.55);
+  backdrop-filter: blur(4px);
+}
+
 .modal-overlay {
   position: fixed;
   inset: 0;
