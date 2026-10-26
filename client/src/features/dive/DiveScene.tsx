@@ -1,20 +1,15 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLayoutEffect, useMemo, useRef } from 'react';
-import {
-  MAX_DEPTH,
-  SCROLL_SCREENS,
-  layerWeights,
-  lightAt,
-  progressToDepth,
-  waterColumnOffset,
-} from '../../lib/ocean';
+import { Link } from 'react-router-dom';
+import { layerWeights } from '../../lib/ocean';
 import { selectCreature } from '../../store/creaturesSlice';
 import { setAbove, setDepth } from '../../store/diveSlice';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import CreatureMarker from './CreatureMarker';
 import Hud from './Hud';
 import OceanBackground from './OceanBackground';
+import { useCurrentOcean } from './OceanContext';
 import SurfaceScene from './SurfaceScene';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,6 +18,8 @@ const DEPTH_DISPATCH_STEP = 4;
 
 export default function DiveScene() {
   const dispatch = useAppDispatch();
+  const { ocean, model } = useCurrentOcean();
+  const otherOceans = useAppSelector((state) => state.oceans.items).filter((item) => item.slug !== ocean.slug);
   const creatures = useAppSelector((state) => state.creatures.items);
   const completedIds = useAppSelector((state) => state.auth.completedCreatureIds);
   const isModalOpen = useAppSelector((state) => state.creatures.selectedId !== null);
@@ -56,10 +53,10 @@ export default function DiveScene() {
       };
 
       const applyDepth = (depth: number) => {
-        setColumnY(waterColumnOffset(depth, window.innerHeight));
+        setColumnY(model.waterColumnOffset(depth, window.innerHeight));
 
         const weights = layerWeights(depth);
-        const light = lightAt(depth);
+        const light = model.lightAt(depth);
         setVar(ocean, '--light', light);
         setVar(ocean, '--w-surface', weights.surface);
         setVar(ocean, '--w-shallow', weights.shallow);
@@ -82,7 +79,7 @@ export default function DiveScene() {
         start: 'top top',
         end: 'bottom bottom',
         scrub: true,
-        onUpdate: (self) => applyDepth(progressToDepth(self.progress)),
+        onUpdate: (self) => applyDepth(model.progressToDepth(self.progress)),
       });
 
       let wasAbove = true;
@@ -128,11 +125,11 @@ export default function DiveScene() {
         );
       });
 
-      applyDepth(progressToDepth(depthTrigger.progress));
+      applyDepth(model.progressToDepth(depthTrigger.progress));
     }, rootRef);
 
     return () => context.revert();
-  }, [dispatch, creatures]);
+  }, [dispatch, creatures, model]);
 
   return (
     <div ref={rootRef} className={`dive ${isModalOpen ? 'dive--paused' : ''}`}>
@@ -140,14 +137,15 @@ export default function DiveScene() {
 
       <Hud />
 
-      <SurfaceScene />
+      <SurfaceScene oceanName={ocean.name} />
 
-      <div ref={trackRef} className="dive__track" style={{ height: `${SCROLL_SCREENS * 100}vh` }}>
+      <div ref={trackRef} className="dive__track" style={{ height: `${model.scrollScreens * 100}vh` }}>
         {creatures.map((creature, index) => (
           <CreatureMarker
             key={creature.id}
             creature={creature}
             index={index}
+            depthRatio={model.depthToProgress(creature.depth)}
             completed={completed.has(creature.id)}
             onSelect={() => dispatch(selectCreature(creature.id))}
           />
@@ -159,10 +157,21 @@ export default function DiveScene() {
           <div className="dive__floor-text">
             <h2>Дно досягнуто</h2>
             <p className="muted">
-              Ви опустилися на {MAX_DEPTH.toLocaleString('uk-UA')} метрів. У MVP 2 тут зʼявиться
-              вибір іншого океану.
+              Ви опустилися на {model.maxDepth.toLocaleString('uk-UA')} метрів — до найглибшої точки
+              океану: {ocean.deepestPoint}.
             </p>
-            <p className="dive__floor-hint">А внизу, здається, хтось таки живе…</p>
+            {otherOceans.length > 0 && (
+              <nav className="dive__floor-oceans" aria-label="Інші океани">
+                <span className="dive__floor-hint">Пірнути в інший океан</span>
+                <div className="dive__floor-links">
+                  {otherOceans.map((item) => (
+                    <Link key={item.slug} to={`/ocean/${item.slug}`} className="btn btn--ghost btn--sm">
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              </nav>
+            )}
           </div>
         </div>
       </div>

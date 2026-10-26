@@ -1,18 +1,8 @@
-export const MAX_DEPTH = 4000;
-
-export const SCROLL_SCREENS = 20;
+import { getOceanProfile, type DepthCurve, type Rgb } from './oceanProfiles';
 
 const DEPTH_CURVE = 2;
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
-export function progressToDepth(progress: number): number {
-  return MAX_DEPTH * clamp01(progress) ** DEPTH_CURVE;
-}
-
-export function depthToProgress(depth: number): number {
-  return clamp01(depth / MAX_DEPTH) ** (1 / DEPTH_CURVE);
-}
 
 export interface OceanZone {
   from: number;
@@ -21,21 +11,19 @@ export interface OceanZone {
   subtitle: string;
 }
 
-export const ZONES: OceanZone[] = [
+const ALL_ZONES: OceanZone[] = [
   { from: 0, to: 200, name: 'Епіпелагіаль', subtitle: 'Зона світла' },
   { from: 200, to: 1000, name: 'Мезопелагіаль', subtitle: 'Сутінкова зона' },
   { from: 1000, to: 4000, name: 'Батіпелагіаль', subtitle: 'Зона опівночі' },
+  { from: 4000, to: 6000, name: 'Абісопелагіаль', subtitle: 'Безодня' },
+  { from: 6000, to: Infinity, name: 'Хадопелагіаль', subtitle: 'Глибоководні западини' },
 ];
-
-export function zoneAt(depth: number): OceanZone {
-  return ZONES.find((zone) => depth < zone.to) ?? ZONES[ZONES.length - 1];
-}
 
 function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t;
 }
 
-function interpolate(points: [number, number][], depth: number): number {
+function interpolate(points: DepthCurve, depth: number): number {
   if (depth <= points[0][0]) return points[0][1];
 
   for (let i = 1; i < points.length; i += 1) {
@@ -50,80 +38,11 @@ function interpolate(points: [number, number][], depth: number): number {
   return points[points.length - 1][1];
 }
 
-export function temperatureAt(depth: number): number {
-  return interpolate(
-    [
-      [0, 24],
-      [100, 19],
-      [300, 11],
-      [700, 6],
-      [1200, 4],
-      [2500, 2.6],
-      [4000, 2],
-    ],
-    depth,
-  );
-}
-
-export function pressureAt(depth: number): number {
-  return 1 + depth / 10;
-}
-
-export function lightAt(depth: number): number {
-  return Math.max(0, interpolate(
-    [
-      [0, 1],
-      [50, 0.72],
-      [200, 0.32],
-      [600, 0.08],
-      [1000, 0.015],
-      [1500, 0],
-    ],
-    depth,
-  ));
-}
-
-type Rgb = [number, number, number];
-
-const WATER_STOPS: [number, Rgb][] = [
-  [0, [96, 200, 224]],
-  [60, [48, 158, 200]],
-  [200, [20, 104, 158]],
-  [600, [10, 58, 106]],
-  [1200, [6, 30, 64]],
-  [2200, [4, 16, 38]],
-  [4000, [2, 7, 18]],
-];
-
 function rgb([r, g, b]: Rgb) {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
 export const WATER_COLUMN_PX = 5200;
-
-export function waterColumnGradient(): string {
-  const stops = WATER_STOPS.map(
-    ([depth, color]) => `${rgb(color)} ${((depth / MAX_DEPTH) * 100).toFixed(2)}%`,
-  );
-  return `linear-gradient(180deg, ${stops.join(', ')})`;
-}
-
-export function waterColumnOffset(depth: number, viewportHeight: number): number {
-  const travel = Math.max(0, WATER_COLUMN_PX - viewportHeight);
-  return -(Math.min(depth, MAX_DEPTH) / MAX_DEPTH) * travel;
-}
-
-export function formatDepth(depth: number): string {
-  return `${Math.round(depth).toLocaleString('uk-UA')} м`;
-}
-
-export function formatTemperature(depth: number): string {
-  return `${temperatureAt(depth).toFixed(1).replace('.', ',')} °C`;
-}
-
-export function formatPressure(depth: number): string {
-  return `${pressureAt(depth).toFixed(1).replace('.', ',')} атм`;
-}
 
 export interface LayerWeights {
   surface: number;
@@ -139,6 +58,100 @@ export function layerWeights(depth: number): LayerWeights {
     mid: interpolate([[0, 0.15], [300, 0.5], [700, 1], [1500, 1], [2400, 0.4], [4000, 0.15]], depth),
     deep: interpolate([[0, 0], [900, 0], [1500, 0.4], [2400, 0.85], [3200, 1], [4000, 1]], depth),
   };
+}
+
+/**
+ * Усе, що залежить від конкретного океану: як скрол перетворюється на глибину, які зони
+ * проходить занурення, температура, світло й колір води. Будується один раз на океан.
+ */
+export interface OceanModel {
+  slug: string;
+  maxDepth: number;
+  scrollScreens: number;
+  zones: OceanZone[];
+  progressToDepth(progress: number): number;
+  depthToProgress(depth: number): number;
+  zoneAt(depth: number): OceanZone;
+  temperatureAt(depth: number): number;
+  lightAt(depth: number): number;
+  waterColumnGradient(): string;
+  waterColumnOffset(depth: number, viewportHeight: number): number;
+}
+
+/** 4000 м → 20 екранів, як у MVP 1; Маріанська западина → ~30. */
+function scrollScreensFor(maxDepth: number) {
+  return Math.round(14 + maxDepth * 0.0015);
+}
+
+export function createOceanModel(slug: string, maxDepth: number): OceanModel {
+  const profile = getOceanProfile(slug);
+
+  const zones = ALL_ZONES.filter((zone) => zone.from < maxDepth).map((zone) => ({
+    ...zone,
+    to: Math.min(zone.to, maxDepth),
+  }));
+
+  const temperature: DepthCurve = profile.temperature.filter(([depth]) => depth < maxDepth);
+  temperature.push([maxDepth, interpolate(profile.temperature, maxDepth)]);
+
+  return {
+    slug,
+    maxDepth,
+    scrollScreens: scrollScreensFor(maxDepth),
+    zones,
+
+    progressToDepth: (progress) => maxDepth * clamp01(progress) ** DEPTH_CURVE,
+    depthToProgress: (depth) => clamp01(depth / maxDepth) ** (1 / DEPTH_CURVE),
+
+    zoneAt: (depth) => zones.find((zone) => depth < zone.to) ?? zones[zones.length - 1],
+
+    temperatureAt: (depth) => interpolate(temperature, depth),
+
+    lightAt: (depth) =>
+      Math.max(
+        0,
+        profile.lightScale *
+          interpolate(
+            [
+              [0, 1],
+              [50, 0.72],
+              [200, 0.32],
+              [600, 0.08],
+              [1000, 0.015],
+              [1500, 0],
+            ],
+            depth,
+          ),
+      ),
+
+    waterColumnGradient: () => {
+      const stops = profile.water
+        .filter(([depth]) => depth <= maxDepth)
+        .map(([depth, color]) => `${rgb(color)} ${((depth / maxDepth) * 100).toFixed(2)}%`);
+      return `linear-gradient(180deg, ${stops.join(', ')})`;
+    },
+
+    waterColumnOffset: (depth, viewportHeight) => {
+      const travel = Math.max(0, WATER_COLUMN_PX - viewportHeight);
+      return -(Math.min(depth, maxDepth) / maxDepth) * travel;
+    },
+  };
+}
+
+export function pressureAt(depth: number): number {
+  return 1 + depth / 10;
+}
+
+export function formatDepth(depth: number): string {
+  return `${Math.round(depth).toLocaleString('uk-UA')} м`;
+}
+
+export function formatTemperature(celsius: number): string {
+  return `${celsius.toFixed(1).replace('.', ',')} °C`;
+}
+
+export function formatPressure(depth: number): string {
+  return `${pressureAt(depth).toFixed(1).replace('.', ',')} атм`;
 }
 
 const MIN_LENGTH_M = 0.02;

@@ -1,5 +1,4 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { MAX_DEPTH } from '../lib/ocean';
 
 interface DiveState {
   depth: number;
@@ -20,7 +19,7 @@ const diveSlice = createSlice({
   initialState,
   reducers: {
     setDepth(state, action: PayloadAction<number>) {
-      const depth = Math.min(MAX_DEPTH, Math.max(0, action.payload));
+      const depth = Math.max(0, action.payload);
       state.depth = depth;
       if (depth > state.maxReached) state.maxReached = depth;
       if (depth > 5) state.started = true;
@@ -31,6 +30,7 @@ const diveSlice = createSlice({
     resetDive(state) {
       state.depth = 0;
       state.started = false;
+      state.maxReached = 0;
       state.above = true;
     },
   },
