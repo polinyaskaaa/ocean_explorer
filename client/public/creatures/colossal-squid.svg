@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Колосальний кальмар">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a62e26"/><stop offset="1" stop-color="#6e1714"/>
+    </linearGradient>
+  </defs>
+  <path d="M340 100c20-18 40-24 56-22-2 26-12 48-30 62z" fill="#8e2420"/>
+  <path d="M340 200c20 18 40 24 56 22-2-26-12-48-30-62z" fill="#8e2420"/>
+  <g stroke="#7a1d19" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M150 150C90 150 40 176 8 220M150 152C96 168 60 200 40 250"/>
+  </g>
+  <g fill="#7a1d19"><ellipse cx="14" cy="214" rx="12" ry="7" transform="rotate(-40 14 214)"/><ellipse cx="42" cy="244" rx="12" ry="7" transform="rotate(-60 42 244)"/></g>
+  <g stroke="#8e2420" stroke-width="9" fill="none" stroke-linecap="round">
+    <path d="M152 134C120 104 86 94 50 96M150 140C110 120 70 118 30 128M150 156C110 164 72 178 36 198M150 148C104 140 66 146 24 160"/>
+  </g>
+  <g stroke="#f4e3d8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85">
+    <path d="M92 118c2-4 6-4 8 0M66 124c2-4 6-4 8 0M100 146c2-4 6-4 8 0M70 152c2-4 6-4 8 0M96 176c2-4 6-4 8 0M70 186c2-4 6-4 8 0"/>
+  </g>
+  <path d="M200 150c20-40 80-64 150-58 20 2 34 12 40 28 4 14 4 46 0 60-6 16-20 26-40 28-70 6-130-18-150-58z" fill="url(#g)"/>
+  <path d="M148 150c10-24 30-36 56-36v72c-26 0-46-12-56-36z" fill="#9a2a24"/>
+  <circle cx="178" cy="146" r="17" fill="#e8eef0"/>
+  <circle cx="178" cy="146" r="11" fill="#0e1a22"/>
+  <circle cx="173" cy="141" r="3.5" fill="#9fe8ff"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Дюгонь">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a39d94"/><stop offset="1" stop-color="#6d665e"/>
+    </linearGradient>
+  </defs>
+  <path d="M330 150c20-6 40-20 56-36 0 22-6 38-20 50 14 10 22 26 22 46-18-14-38-26-58-34z" fill="#6d665e"/>
+  <path d="M58 162c10-38 58-58 132-58 70 0 120 18 150 44-24 30-80 48-150 48-78 0-122-8-132-34z" fill="url(#g)"/>
+  <path d="M80 184c40 14 120 20 200 8-60 22-150 20-200-8z" fill="#bdb6ac" opacity=".6"/>
+  <path d="M62 160c-16 4-28 16-30 30 14 10 32 10 48 0 0-12-6-22-18-30z" fill="#857e75"/>
+  <g fill="#5d574f"><circle cx="44" cy="186" r="2"/><circle cx="52" cy="190" r="2"/><circle cx="60" cy="186" r="2"/></g>
+  <path d="M130 188c-6 20-2 36 12 46 6-16 16-26 30-30-14-4-28-10-42-16z" fill="#7a7269"/>
+  <circle cx="88" cy="146" r="4" fill="#2a2622"/>
+</svg>

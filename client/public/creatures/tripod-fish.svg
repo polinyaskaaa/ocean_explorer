@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Риба-тринога">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#78737f"/><stop offset="1" stop-color="#3c3944"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#9b9186" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M168 126l-22 150M186 128l14 148M344 118l18 158"/>
+  </g>
+  <path d="M352 100c14-12 28-18 40-20-6 14-6 28 0 42-12-2-26-8-40-22z" fill="#4a4652"/>
+  <path d="M150 82c12-18 30-26 50-26-8 10-12 18-12 28z" fill="#55515d"/>
+  <path d="M40 104c30-22 90-30 160-26 70 4 120 14 160 24-40 12-90 22-160 24-70 4-130-2-160-22z" fill="url(#g)"/>
+  <g stroke="#a99fb2" stroke-width="2" fill="none" opacity=".85">
+    <path d="M110 96C80 60 50 40 14 34M114 98C86 70 60 56 22 56M118 100C94 82 70 74 34 76"/>
+  </g>
+  <circle cx="64" cy="98" r="4" fill="#1d1b22"/>
+  <path d="M40 106c8 2 16 2 24-2" stroke="#2a2730" stroke-width="2" fill="none"/>
+</svg>

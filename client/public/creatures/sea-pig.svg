@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Морська свинка">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8cdd5"/><stop offset="1" stop-color="#d98aa0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#e8a6b6" stroke-width="11" stroke-linecap="round" fill="none">
+    <path d="M150 116c-8-30-4-56 8-74"/><path d="M186 106c0-30 6-52 20-66"/><path d="M224 108c6-24 16-42 32-52"/>
+  </g>
+  <g fill="#f3bccb"><circle cx="158" cy="42" r="8"/><circle cx="206" cy="40" r="8"/><circle cx="256" cy="56" r="8"/></g>
+  <g fill="#e2a0b2">
+    <ellipse cx="102" cy="226" rx="13" ry="20"/><ellipse cx="146" cy="232" rx="13" ry="20"/><ellipse cx="190" cy="234" rx="13" ry="20"/>
+    <ellipse cx="234" cy="234" rx="13" ry="20"/><ellipse cx="278" cy="230" rx="13" ry="20"/><ellipse cx="318" cy="222" rx="13" ry="20"/>
+  </g>
+  <path d="M68 182c0-46 52-84 134-84s134 38 134 84c0 26-22 38-52 40H120c-32-2-52-14-52-40z" fill="url(#g)" opacity=".94"/>
+  <g fill="#fde4ea" opacity=".6">
+    <ellipse cx="150" cy="138" rx="16" ry="8"/><ellipse cx="216" cy="128" rx="20" ry="9"/><ellipse cx="270" cy="150" rx="14" ry="7"/>
+  </g>
+  <ellipse cx="80" cy="186" rx="9" ry="6" fill="#8d4a5c"/>
+</svg>

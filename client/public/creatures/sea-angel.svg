@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Морський ангел">
+  <path d="M178 112c-40-30-90-36-122-20 20 32 72 44 122 34z" fill="#d6efff" opacity=".7"/>
+  <path d="M222 112c40-30 90-36 122-20-20 32-72 44-122 34z" fill="#d6efff" opacity=".7"/>
+  <path d="M200 60c24 0 38 20 38 48 0 40-12 90-38 150-26-60-38-110-38-150 0-28 14-48 38-48z" fill="#eaf7ff" opacity=".78" stroke="#bfe6ff" stroke-width="3"/>
+  <ellipse cx="200" cy="82" rx="14" ry="12" fill="#ff8a5c" opacity=".85"/>
+  <path d="M200 118c12 10 14 40 0 80-14-40-12-70 0-80z" fill="#ff6a3d" opacity=".85"/>
+  <path d="M200 238c6 8 6 18 0 26-6-8-6-18 0-26z" fill="#ff8a5c" opacity=".7"/>
+</svg>

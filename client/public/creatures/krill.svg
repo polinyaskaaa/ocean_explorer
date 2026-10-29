@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Антарктичний криль">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa489"/><stop offset="1" stop-color="#d4462c"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#e8735a" stroke-width="2.5" fill="none">
+    <path d="M84 126C60 88 30 68 4 62M84 132C50 110 26 104 2 106"/>
+  </g>
+  <g stroke="#f08a6c" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M130 158l-10 36M150 160l-6 38M170 160l-2 40M190 160l2 40M210 160l6 38M230 158l8 34"/>
+  </g>
+  <path d="M346 136c16-10 30-14 44-12-8 10-8 22 0 34-14 0-28-6-44-16z" fill="#e2603f"/>
+  <path d="M80 140c20-24 60-34 110-32 60 2 110 14 160 30-40 6-90 18-150 24-60 6-104 0-120-22z" fill="url(#g)" opacity=".92"/>
+  <g stroke="#c0402a" stroke-width="2" fill="none" opacity=".6">
+    <path d="M200 112c4 14 4 30 0 46M240 116c4 12 4 26 0 40M280 122c3 10 3 22 0 32M316 128c2 8 2 16 0 24"/>
+  </g>
+  <path d="M92 134c30-16 70-22 110-18" stroke="#ffd6c8" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>
+  <g fill="#7ff0ff"><circle cx="150" cy="156" r="3.5"/><circle cx="196" cy="158" r="3.5"/><circle cx="246" cy="154" r="3"/></g>
+  <circle cx="92" cy="128" r="10" fill="#1a0c0a"/>
+</svg>

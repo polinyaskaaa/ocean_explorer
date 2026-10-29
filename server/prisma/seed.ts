@@ -57,7 +57,21 @@ function buildQuestionPool(creature: SeedCreature, pool: SeedCreature[]): BuiltQ
   return [...custom, ...generated];
 }
 
+/** Та сама перевірка, що й в адмінці: вид не може жити глибше за дно свого океану. */
+function assertReachable() {
+  const maxDepth = new Map(seedOceans.map((ocean) => [ocean.slug, ocean.maxDepth]));
+  for (const creature of seedCreatures) {
+    for (const slug of creature.oceans) {
+      if (creature.depth > (maxDepth.get(slug) ?? 0)) {
+        throw new Error(`${creature.name}: ${creature.depth} м глибше за дно океану ${slug}`);
+      }
+    }
+  }
+}
+
 async function main() {
+  assertReachable();
+
   console.log('Очищення попередніх даних...');
   await prisma.quizAttempt.deleteMany();
   await prisma.creature.deleteMany();

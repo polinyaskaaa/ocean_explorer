@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Маріанський ліпарис">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8dbe2"/><stop offset="1" stop-color="#dba0b0"/>
+    </linearGradient>
+  </defs>
+  <path d="M126 86c70-20 160 8 250 58-76-6-160-26-250-40z" fill="#f3c9d4" opacity=".55"/>
+  <path d="M126 214c70 20 160-8 250-58-76 6-160 26-250 40z" fill="#f3c9d4" opacity=".55"/>
+  <path d="M56 150c0-44 34-76 86-76 40 0 72 20 106 36 40 18 84 28 128 38-44 12-88 20-128 36-34 14-66 38-106 38-52 0-86-28-86-72z" fill="url(#g)" opacity=".9"/>
+  <path d="M112 152c84 0 170-4 262-6" stroke="#c98a9c" stroke-width="3" fill="none" opacity=".55"/>
+  <g stroke="#c98a9c" stroke-width="2" fill="none" opacity=".4">
+    <path d="M170 140l10 12-10 12M210 138l10 14-10 14M250 140l10 12-10 12M290 142l8 10-8 10"/>
+  </g>
+  <ellipse cx="138" cy="166" rx="30" ry="20" fill="#c86f88" opacity=".45"/>
+  <circle cx="96" cy="132" r="9" fill="#2a1c22"/>
+  <circle cx="93" cy="129" r="3" fill="#fff" opacity=".7"/>
+  <path d="M60 160c8 5 18 5 26 0" stroke="#b2708a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

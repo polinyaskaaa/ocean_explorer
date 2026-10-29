@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Нарвал">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a4b0b8"/><stop offset="1" stop-color="#5e6b75"/>
+    </linearGradient>
+  </defs>
+  <path d="M114 142L6 128l2 7 104 13z" fill="#efe6cf"/>
+  <g stroke="#c4b591" stroke-width="2"><path d="M24 128l-1 7M42 130l-1 7M60 133l-1 7M78 135l-1 7M96 137l-1 7"/></g>
+  <path d="M352 146c16-10 30-24 38-40 4 18 0 34-12 46 12 10 18 26 16 44-12-16-26-28-42-36z" fill="#56626c"/>
+  <path d="M108 152c10-30 52-50 112-50 60 0 110 18 140 44-20 26-70 44-140 44-62 0-102-10-112-38z" fill="url(#g)"/>
+  <path d="M120 170c50 16 130 18 210-6-40 22-110 34-170 28-20-2-34-10-40-22z" fill="#d2dade" opacity=".55"/>
+  <g fill="#46525c" opacity=".5">
+    <ellipse cx="190" cy="120" rx="8" ry="4"/><ellipse cx="226" cy="114" rx="6" ry="3"/><ellipse cx="260" cy="124" rx="9" ry="4"/>
+    <ellipse cx="296" cy="132" rx="7" ry="3"/><ellipse cx="236" cy="140" rx="6" ry="3"/><ellipse cx="170" cy="138" rx="5" ry="3"/>
+  </g>
+  <path d="M170 178c-4 18 2 32 14 40 4-14 12-22 24-26-14-4-26-8-38-14z" fill="#6b7882"/>
+  <circle cx="134" cy="148" r="4" fill="#1a2026"/>
+</svg>
