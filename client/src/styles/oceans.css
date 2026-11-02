@@ -1,4 +1,5 @@
-.oceans {
+.oceans,
+.oceans-home {
   --ocean-accent: var(--accent);
 }
 
@@ -98,4 +99,224 @@
 
 .ocean-card__progress {
   color: var(--warning);
+}
+
+/* ---------- Стартовий екран із глобусом ---------- */
+
+.oceans-home {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+  height: 100vh;
+  padding-top: var(--header-height);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 70% at 32% 52%, rgba(26, 78, 140, 0.35), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 80% 10%, rgba(70, 40, 120, 0.18), transparent 70%),
+    #020814;
+}
+
+.oceans-home__globe {
+  position: relative;
+  min-height: 0;
+}
+
+.oceans-home__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.oceans-home__panel {
+  min-height: 0;
+  padding: 36px 32px 40px 8px;
+  overflow-y: auto;
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s ease;
+}
+
+.oceans-home__panel .oceans__list {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.oceans-home__panel .ocean-card {
+  padding: 16px 18px 14px;
+}
+
+.oceans-home__panel .ocean-card__name {
+  font-size: 18px;
+}
+
+.oceans-home__curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle at 38% 52%, var(--ocean-accent), #0a3a6a 45%, #04162c 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease 0.5s;
+}
+
+.oceans-home--diving .oceans-home__curtain {
+  opacity: 1;
+}
+
+.oceans-home--diving .oceans-home__panel {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.oceans-home--diving .oceans-home__hint {
+  opacity: 0;
+}
+
+.globe {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+}
+
+.globe__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  touch-action: pan-y;
+}
+
+.globe--ready .globe__canvas {
+  opacity: 1;
+}
+
+.globe__canvas--dragging {
+  cursor: grabbing !important;
+}
+
+.globe__placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(62vh, 70%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, #1f6aa8, #0b2f5c 60%, #061a33);
+  box-shadow: 0 0 80px rgba(70, 150, 255, 0.25);
+  animation: globe-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes globe-breathe {
+  50% {
+    box-shadow: 0 0 120px rgba(70, 150, 255, 0.4);
+  }
+}
+
+.globe__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.globe__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--ocean-accent) 55%, transparent);
+  border-radius: 999px;
+  background: rgba(3, 14, 30, 0.62);
+  backdrop-filter: blur(3px);
+  color: var(--ocean-accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.globe__label:hover,
+.globe__label:focus-visible {
+  background: rgba(3, 14, 30, 0.85);
+  outline: none;
+}
+
+.globe__tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 200px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--ocean-accent) 60%, transparent);
+  border-radius: var(--radius-sm);
+  background: rgba(4, 16, 32, 0.9);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  color: var(--text-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.globe__tooltip--visible {
+  opacity: 1;
+}
+
+.globe__tooltip strong {
+  font-size: 15px;
+  color: var(--ocean-accent);
+}
+
+.globe__tooltip-progress {
+  color: var(--warning);
+}
+
+.globe__tooltip em {
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .oceans-home {
+    grid-template-columns: 1fr;
+    grid-template-rows: 58vh auto;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .oceans-home__panel {
+    padding: 8px 20px 40px;
+    overflow: visible;
+  }
+
+  .oceans-home__panel .oceans__list {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe__placeholder {
+    animation: none;
+  }
 }

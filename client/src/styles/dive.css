@@ -331,6 +331,10 @@
   text-shadow: none;
 }
 
+.dive__floor-globe {
+  margin-top: 14px;
+}
+
 .dive__floor-links .btn {
   background: rgba(4, 16, 32, 0.55);
   backdrop-filter: blur(4px);
@@ -587,4 +591,22 @@
 .dive--paused .creature__body,
 .dive--paused .scroll-hint {
   animation-play-state: paused !important;
+}
+
+/* Продовження завіси зі стартового екрана: занурення проявляється з кольору океану. */
+.dive::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #04162c;
+  pointer-events: none;
+  animation: dive-reveal 0.7s ease-out forwards;
+}
+
+@keyframes dive-reveal {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }

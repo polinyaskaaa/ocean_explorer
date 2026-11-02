@@ -170,6 +170,9 @@ export default function DiveScene() {
                     </Link>
                   ))}
                 </div>
+                <Link to="/" className="btn btn--sm dive__floor-globe">
+                  Повернутися до глобуса
+                </Link>
               </nav>
             )}
           </div>
