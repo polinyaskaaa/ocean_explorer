@@ -52,6 +52,7 @@ model Creature {
   questions   Question[]
   attempts    QuizAttempt[]
   oceans      Ocean[]
+  photos      CreaturePhoto[]
 
   @@index([depth])
   @@map("creatures")
@@ -68,6 +69,21 @@ model Ocean {
   creatures    Creature[]
 
   @@map("oceans")
+}
+
+/// Справжні фото виду з атрибуцією: CC-ліцензії Wikimedia вимагають зазначати автора.
+model CreaturePhoto {
+  id         String   @id @default(uuid())
+  creatureId String
+  url        String
+  author     String
+  license    String
+  sourceUrl  String
+  sortOrder  Int      @default(0)
+  creature   Creature @relation(fields: [creatureId], references: [id], onDelete: Cascade)
+
+  @@index([creatureId])
+  @@map("creature_photos")
 }
 
 model Question {
