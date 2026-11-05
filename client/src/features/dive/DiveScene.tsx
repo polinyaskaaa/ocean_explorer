@@ -137,7 +137,7 @@ export default function DiveScene() {
 
       <Hud />
 
-      <SurfaceScene oceanName={ocean.name} />
+      <SurfaceScene oceanSlug={ocean.slug} oceanName={ocean.name} />
 
       <div ref={trackRef} className="dive__track" style={{ height: `${model.scrollScreens * 100}vh` }}>
         {creatures.map((creature, index) => (

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="160" viewBox="0 0 340 160">
+  <!-- Білий ведмідь на крижині. -->
+  <path d="M10 128l40-20h240l40 20-36 20H40z" fill="#8fbcd4"/>
+  <path d="M10 122l40-20h240l40 20-36 18H40z" fill="#f4fbff"/>
+  <g fill="#f3ead8">
+    <path d="M90 112c-6-30 10-56 46-64 40-8 84-6 112 6 18 8 26 26 22 46l-4 12h-16l-2-20c-10 6-28 8-46 6l-6 14h-16l-2-16c-18-2-36-4-52-10l-6 26H96z"/>
+    <path d="M250 56c14-10 34-10 46 0 8 8 10 18 4 26-8 10-22 12-36 8-12-4-20-14-14-34z"/>
+  </g>
+  <path d="M110 70c30-14 90-20 130-8" stroke="#ffffff" stroke-width="6" fill="none" opacity=".7" stroke-linecap="round"/>
+  <g fill="#e2d6bf"><path d="M108 112l-2 10h18l2-10zM226 112l-2 10h18l2-10z"/></g>
+  <circle cx="256" cy="52" r="7" fill="#f3ead8"/>
+  <circle cx="284" cy="66" r="3.5" fill="#1e1a14"/>
+  <circle cx="302" cy="74" r="4" fill="#1e1a14"/>
+</svg>

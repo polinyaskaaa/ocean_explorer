@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="240" viewBox="0 0 620 240">
+  <!-- Вулканічний острів Тихого океану: конус із кратером, зелене підніжжя, чорний пляж.
+       Дим малює сцена окремо, щоб він міг повільно підійматися. -->
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e6470"/><stop offset=".55" stop-color="#4d5560"/><stop offset="1" stop-color="#3b5a52"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f9a72"/><stop offset="1" stop-color="#2f6550"/>
+    </linearGradient>
+  </defs>
+  <path d="M70 186c40-30 70-44 100-50-14 22-12 40 6 52z" fill="#456a62" opacity=".7"/>
+  <path d="M120 188C170 150 236 64 278 40h48c40 26 112 110 168 148z" fill="url(#cone)"/>
+  <path d="M278 40c10 8 38 8 48 0-8 10-38 12-48 0z" fill="#2c2a30"/>
+  <path d="M290 46c-10 40-30 90-62 140M314 46c8 44 30 92 70 140" stroke="#5a4e58" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"/>
+  <path d="M304 44c-2 18-8 30-16 40" stroke="#e86a3c" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>
+  <path d="M120 188c40-26 76-44 110-50 50 4 120 10 160 14 40 4 70 18 104 36z" fill="url(#green)"/>
+  <path d="M100 192c90-14 330-16 440 0-60 12-380 14-440 0z" fill="#4a4a52"/>
+  <g fill="#3f8a63">
+    <path d="M190 160c-6-12-4-22 4-30 4 10 4 20-4 30zM214 154c-4-10-2-20 6-26 2 10 0 18-6 26zM420 164c4-12 12-20 22-22-2 10-8 18-22 22z"/>
+  </g>
+</svg>

@@ -3,6 +3,24 @@ export type Rgb = [number, number, number];
 /** Пари [глибина в метрах, значення], відсортовані за глибиною. */
 export type DepthCurve = [number, number][];
 
+/** Що видно над водою до занурення. */
+export interface SurfaceProfile {
+  /** Головний обʼєкт біля горизонту. */
+  landmark: 'island' | 'volcano' | 'iceberg' | 'pack-ice';
+  /** Кит, що пускає фонтан. */
+  whale: boolean;
+  /** Хто вистрибує з води зграйкою: дельфіни чи косатки. */
+  leapers: string | null;
+  flyingFish: boolean;
+  gulls: boolean;
+  /** Світліші плями рифу на мілководді. */
+  reef: boolean;
+  /** Пасажири крижини поруч із катером. */
+  floe: 'penguins' | 'polar-bear' | null;
+  aurora: boolean;
+  snow: boolean;
+}
+
 /**
  * Візуальні та фізичні особливості океану, яких немає в базі: вони описують середовище,
  * а не контент, і змінюються разом із кодом сцени. Назва, глибина й мешканці — з API.
@@ -14,7 +32,20 @@ export interface OceanProfile {
   water: [number, Rgb][];
   /** Множник денного світла: під полярною кригою світла менше. */
   lightScale: number;
+  surface: SurfaceProfile;
 }
+
+const TEMPERATE_SURFACE: SurfaceProfile = {
+  landmark: 'island',
+  whale: true,
+  leapers: '/creatures/dolphin.svg',
+  flyingFish: true,
+  gulls: true,
+  reef: false,
+  floe: null,
+  aurora: false,
+  snow: false,
+};
 
 const ATLANTIC: OceanProfile = {
   temperature: [
@@ -39,6 +70,7 @@ const ATLANTIC: OceanProfile = {
     [11000, [1, 4, 10]],
   ],
   lightScale: 1,
+  surface: TEMPERATE_SURFACE,
 };
 
 export const OCEAN_PROFILES: Record<string, OceanProfile> = {
@@ -66,6 +98,7 @@ export const OCEAN_PROFILES: Record<string, OceanProfile> = {
       [11000, [1, 3, 10]],
     ],
     lightScale: 1,
+    surface: { ...TEMPERATE_SURFACE, landmark: 'volcano' },
   },
 
   atlantic: ATLANTIC,
@@ -92,6 +125,7 @@ export const OCEAN_PROFILES: Record<string, OceanProfile> = {
       [11000, [1, 4, 10]],
     ],
     lightScale: 1,
+    surface: { ...TEMPERATE_SURFACE, whale: false, reef: true },
   },
 
   // Під холодним поверхневим шаром лежить тепліша Циркумполярна глибинна вода.
@@ -117,6 +151,14 @@ export const OCEAN_PROFILES: Record<string, OceanProfile> = {
       [11000, [1, 4, 9]],
     ],
     lightScale: 0.9,
+    surface: {
+      ...TEMPERATE_SURFACE,
+      landmark: 'iceberg',
+      leapers: '/creatures/orca.svg',
+      flyingFish: false,
+      floe: 'penguins',
+      snow: true,
+    },
   },
 
   // Атлантичні води заходять під кригу шаром, теплішим за поверхню.
@@ -142,6 +184,15 @@ export const OCEAN_PROFILES: Record<string, OceanProfile> = {
       [11000, [1, 4, 9]],
     ],
     lightScale: 0.72,
+    surface: {
+      ...TEMPERATE_SURFACE,
+      landmark: 'pack-ice',
+      leapers: null,
+      flyingFish: false,
+      floe: 'polar-bear',
+      aurora: true,
+      snow: true,
+    },
   },
 };
 
