@@ -166,15 +166,17 @@ export function approximateLengthM(size: string): number | null {
   return Number(match[0]) * unit;
 }
 
-export function creatureWidth(size: string): string {
+function sizeFactor(size: string): number | null {
   const length = approximateLengthM(size);
-  if (!length) return 'clamp(96px, 18vw, 260px)';
-
+  if (!length) return null;
   const clamped = Math.min(MAX_LENGTH_M, Math.max(MIN_LENGTH_M, length));
-  const t =
-    (Math.log(clamped) - Math.log(MIN_LENGTH_M)) / (Math.log(MAX_LENGTH_M) - Math.log(MIN_LENGTH_M));
+  return (Math.log(clamped) - Math.log(MIN_LENGTH_M)) / (Math.log(MAX_LENGTH_M) - Math.log(MIN_LENGTH_M));
+}
 
-  const vw = (8 + t * 24).toFixed(1);
-  const maxPx = Math.round(110 + t * 300);
-  return `clamp(96px, ${vw}vw, ${maxPx}px)`;
+/** Ширина ілюстрації мешканця в пікселях: логарифмічно від реального розміру тварини. */
+export function creatureWidthPx(size: string, viewportWidth: number): number {
+  const t = sizeFactor(size);
+  if (t === null) return Math.max(96, Math.min(viewportWidth * 0.18, 260));
+  const fluid = (viewportWidth * (8 + t * 24)) / 100;
+  return Math.round(Math.max(96, Math.min(fluid, 110 + t * 300)));
 }
