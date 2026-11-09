@@ -1,7 +1,8 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { layoutCreatures } from '../../lib/creatureLayout';
 import { layerWeights } from '../../lib/ocean';
 import { selectCreature } from '../../store/creaturesSlice';
 import { setAbove, setDepth } from '../../store/diveSlice';
@@ -29,6 +30,39 @@ export default function DiveScene() {
   const lastDispatchedDepth = useRef(0);
 
   const completed = useMemo(() => new Set(completedIds), [completedIds]);
+
+  const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
+  useEffect(() => {
+    let frame = 0;
+    const onResize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setViewport({ width: window.innerWidth, height: window.innerHeight }));
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
+
+  const placements = useMemo(
+    () =>
+      layoutCreatures(
+        creatures.map((creature) => ({
+          id: creature.id,
+          size: creature.size,
+          depthRatio: model.depthToProgress(creature.depth),
+        })),
+        viewport,
+        model.scrollScreens,
+      ),
+    [creatures, model, viewport],
+  );
+
+  // Розкладка змінилася (ресайз) — тригери появи мають перерахувати свої межі.
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, [placements]);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -137,7 +171,7 @@ export default function DiveScene() {
 
       <Hud />
 
-      <SurfaceScene oceanName={ocean.name} />
+      <SurfaceScene oceanSlug={ocean.slug} oceanName={ocean.name} />
 
       <div ref={trackRef} className="dive__track" style={{ height: `${model.scrollScreens * 100}vh` }}>
         {creatures.map((creature, index) => (
@@ -145,7 +179,7 @@ export default function DiveScene() {
             key={creature.id}
             creature={creature}
             index={index}
-            depthRatio={model.depthToProgress(creature.depth)}
+            placement={placements.get(creature.id)!}
             completed={completed.has(creature.id)}
             onSelect={() => dispatch(selectCreature(creature.id))}
           />

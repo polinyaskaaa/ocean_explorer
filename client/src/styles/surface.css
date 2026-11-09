@@ -88,7 +88,7 @@
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 7px),
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 16px),
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 30px),
-    linear-gradient(180deg, #8ccbe0 0%, #2f86b4 36%, #0d4566 100%);
+    var(--sea, linear-gradient(180deg, #8ccbe0 0%, #2f86b4 36%, #0d4566 100%));
   background-size: 100% 20%, 100% 32%, 100% 48%, 100% 100%;
   background-position: 0 0, 0 20%, 0 52%, 0 0;
   background-repeat: no-repeat;
@@ -361,9 +361,15 @@
     top: 10vh;
   }
 
-  .surface__island {
-    left: 58%;
-    width: 40vw;
+  .surface__island,
+  .surface__volcano,
+  .surface__iceberg {
+    left: 54%;
+    width: 44vw;
+  }
+
+  .surface__floe {
+    width: 30vw;
   }
 
   .surface__boat {
@@ -372,4 +378,256 @@
     width: 44vw;
     margin-left: -22vw;
   }
+}
+
+/* ---------- Пейзажі океанів ---------- */
+
+.surface__volcano {
+  position: absolute;
+  left: 64%;
+  bottom: 42%;
+  width: min(30vw, 380px);
+}
+
+.surface__volcano img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.94;
+}
+
+.surface__smoke {
+  position: absolute;
+  left: 48.7%;
+  top: 16%;
+}
+
+.surface__smoke span {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 222, 226, 0.75), rgba(226, 222, 226, 0) 70%);
+  opacity: 0;
+  animation: smoke-rise 13s linear infinite;
+}
+
+@keyframes smoke-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.35); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translate3d(var(--drift, 20px), -150px, 0) scale(2.8); opacity: 0; }
+}
+
+.surface__iceberg {
+  position: absolute;
+  left: 60%;
+  bottom: 41%;
+  width: min(36vw, 440px);
+  height: auto;
+  animation: iceberg-sway 16s ease-in-out infinite;
+}
+
+@keyframes iceberg-sway {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 4px, 0); }
+}
+
+.surface__pack {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 56.5%;
+  height: 24%;
+  pointer-events: none;
+}
+
+.surface__pack-row {
+  position: absolute;
+  left: -1200px;
+  right: 0;
+  background: url('/textures/ice-floes.svg') repeat-x;
+  animation: pack-drift linear infinite;
+}
+
+.surface__pack-row--far {
+  top: 0;
+  height: 36px;
+  background-size: 480px 36px;
+  opacity: 0.85;
+  animation-duration: 140s;
+}
+
+.surface__pack-row--near {
+  top: 34%;
+  height: 72px;
+  background-size: 960px 72px;
+  animation-duration: 90s;
+}
+
+@keyframes pack-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(960px, 0, 0); }
+}
+
+.surface__floe {
+  position: absolute;
+  left: 9%;
+  bottom: 16%;
+  width: min(19vw, 230px);
+}
+
+.surface__floe img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 90%;
+  animation: boat-bob 9s ease-in-out infinite;
+  filter: drop-shadow(0 6px 8px rgba(6, 30, 50, 0.25));
+}
+
+.surface__reef span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(170, 255, 236, 0.55), rgba(170, 255, 236, 0) 70%);
+}
+
+.surface__snow {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.surface__snow span {
+  position: absolute;
+  top: -4%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, -6vh, 0); }
+  50% { transform: translate3d(var(--sway, 14px), 36vh, 0); }
+  to { transform: translate3d(0, 80vh, 0); }
+}
+
+.surface__aurora {
+  position: absolute;
+  inset: 0 0 42% 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.surface__aurora span {
+  position: absolute;
+  top: -6%;
+  height: 82%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, transparent 0%, var(--aurora) 40%, transparent 100%);
+  filter: blur(22px);
+  opacity: 0.4;
+  transform-origin: 50% 0;
+  animation: aurora-wave ease-in-out infinite alternate;
+}
+
+@keyframes aurora-wave {
+  0% { transform: skewX(-14deg) scaleY(0.9); opacity: 0.28; }
+  50% { transform: skewX(6deg) scaleY(1.12); opacity: 0.58; }
+  100% { transform: skewX(-4deg) translate3d(4vw, 0, 0) scaleY(1); opacity: 0.34; }
+}
+
+/* Тихий: «золота година» біля вулканічного острова. */
+.surface[data-ocean='pacific'] .surface__sky {
+  background: linear-gradient(180deg, #2f5f9e 0%, #6f9fcc 38%, #f2c58f 72%, #f8dfb6 100%);
+}
+
+.surface[data-ocean='pacific'] .surface__sun {
+  top: 28%;
+  left: 34%;
+  background: radial-gradient(circle, #fff6dc 0%, #ffd08a 30%, rgba(255, 196, 120, 0) 68%);
+}
+
+.surface[data-ocean='pacific'] .surface__sea {
+  --sea: linear-gradient(180deg, #d9b590 0%, #3f82ae 30%, #0c3f66 100%);
+}
+
+.surface[data-ocean='pacific'] .surface__glitter {
+  inset: 0 36% 0 6%;
+  background: radial-gradient(ellipse 34% 96% at 58% 0%, rgba(255, 214, 150, 0.6), rgba(255, 214, 150, 0) 72%);
+}
+
+/* Індійський: спекотне марево, бірюзова лагуна, риф під водою. */
+.surface[data-ocean='indian'] .surface__sky {
+  background: linear-gradient(180deg, #3f9ad0 0%, #86cde6 45%, #d9eee8 75%, #f6edd2 100%);
+}
+
+.surface[data-ocean='indian'] .surface__sea {
+  --sea: linear-gradient(180deg, #b0f2e8 0%, #3cc2c8 30%, #0e6a80 100%);
+}
+
+/* Південний: похмуре небо, айсберги, сніг. */
+.surface[data-ocean='southern'] .surface__sky {
+  background: linear-gradient(180deg, #6c8296 0%, #a3b4c2 45%, #d6dfe5 100%);
+}
+
+.surface[data-ocean='southern'] .surface__sun {
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  opacity: 0.55;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.5) 32%, rgba(255, 255, 255, 0) 68%);
+}
+
+.surface[data-ocean='southern'] .surface__clouds span {
+  background: radial-gradient(ellipse at 50% 62%, rgba(226, 232, 238, 0.95), rgba(226, 232, 238, 0) 68%);
+}
+
+.surface[data-ocean='southern'] .surface__sea {
+  --sea: linear-gradient(180deg, #aebfca 0%, #4f6f86 34%, #1b3347 100%);
+}
+
+.surface[data-ocean='southern'] .surface__glitter {
+  opacity: 0.35;
+}
+
+.surface[data-ocean='southern'] .surface__floe {
+  left: auto;
+  right: 5%;
+  bottom: 10%;
+}
+
+/* Північний Льодовитий: полярні сутінки, сяйво, пак. */
+.surface[data-ocean='arctic'] .surface__sky {
+  background: linear-gradient(180deg, #0b1a33 0%, #23406a 40%, #6f8fb3 74%, #d7c3cf 100%);
+}
+
+.surface[data-ocean='arctic'] .surface__sun {
+  top: 54%;
+  left: 74%;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  background: radial-gradient(circle, #fff1ea 0%, #ffc8b4 26%, rgba(255, 190, 170, 0) 66%);
+}
+
+.surface[data-ocean='arctic'] .surface__clouds {
+  opacity: 0.3;
+}
+
+.surface[data-ocean='arctic'] .surface__sea {
+  --sea: linear-gradient(180deg, #9eb0c4 0%, #3b5874 34%, #102438 100%);
+}
+
+.surface[data-ocean='arctic'] .surface__glitter {
+  inset: 0 0 0 46%;
+  background: radial-gradient(ellipse 30% 90% at 60% 0%, rgba(255, 206, 190, 0.5), rgba(255, 206, 190, 0) 72%);
+}
+
+.surface[data-ocean='arctic'] .surface__whale {
+  left: 66%;
+  bottom: 22%;
 }

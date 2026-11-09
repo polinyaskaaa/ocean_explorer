@@ -1,20 +1,18 @@
 import { memo } from 'react';
-import { creatureWidth, formatDepth } from '../../lib/ocean';
+import type { Placement } from '../../lib/creatureLayout';
+import { formatDepth } from '../../lib/ocean';
 import type { Creature } from '../../types';
 
 interface Props {
   creature: Creature;
   index: number;
-  /** Частка шляху скролу (0–1), на якій мешканець має бути в центрі екрана. */
-  depthRatio: number;
+  placement: Placement;
   completed: boolean;
   onSelect: () => void;
 }
 
-function CreatureMarker({ creature, index, depthRatio, completed, onSelect }: Props) {
-  const ratio = depthRatio;
+function CreatureMarker({ creature, index, placement, completed, onSelect }: Props) {
 
-  const horizontal = 30 + ((index * 41) % 44);
 
   const bodyDelay = -((index * 1.7) % 7);
   const driftDelay = -((index * 2.9) % 13);
@@ -29,9 +27,9 @@ function CreatureMarker({ creature, index, depthRatio, completed, onSelect }: Pr
       data-motion={creature.motion}
       onClick={onSelect}
       style={{
-        top: `calc(${ratio} * (100% - 100vh) + 50vh)`,
-        left: `${horizontal}%`,
-        width: creatureWidth(creature.size),
+        top: placement.top,
+        left: `${placement.left}%`,
+        width: placement.width,
         transform: 'translate(-50%, -50%)',
       }}
       aria-label={`${creature.name}, глибина ${formatDepth(creature.depth)}. Відкрити картку`}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="260" viewBox="0 0 620 260">
+  <!-- Столова антарктична крижана гора: пласка верхівка, сколи з блакитною тінню. -->
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6f2"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9fcbe2"/><stop offset="1" stop-color="#6fa8cc"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 210l20-120 40-14h250l30 22 10 112z" fill="url(#face)"/>
+  <path d="M370 76l30 22 10 112h-80c18-44 30-88 40-134z" fill="url(#shade)"/>
+  <path d="M80 90l40-14h250l30 22H96z" fill="#f4fbff"/>
+  <g stroke="#a9d1e6" stroke-width="3" fill="none" opacity=".7">
+    <path d="M120 110v90M180 104v100M250 108v96M310 102v104"/>
+  </g>
+  <path d="M440 214l14-52 24-10h70l20 16 6 46z" fill="url(#face)"/>
+  <path d="M548 152l20 16 6 46h-46c10-20 16-40 20-62z" fill="url(#shade)"/>
+  <path d="M40 216h560" stroke="#e8f4fa" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+</svg>
