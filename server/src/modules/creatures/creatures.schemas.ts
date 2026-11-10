@@ -15,6 +15,19 @@ export const questionInputSchema = z.object({
   path: ['correctIndex'],
 });
 
+const httpUrl = z
+  .string()
+  .trim()
+  .url('Вкажіть повний URL')
+  .refine((v) => /^https?:\/\//.test(v), { message: 'Дозволені лише http/https-посилання' });
+
+export const photoInputSchema = z.object({
+  url: httpUrl,
+  author: z.string().trim().min(1, 'Вкажіть автора фото').max(200),
+  license: z.string().trim().min(1, 'Вкажіть ліцензію').max(100),
+  sourceUrl: httpUrl,
+});
+
 export const createCreatureSchema = z.object({
   name: z.string().trim().min(2).max(100),
   latinName: z.string().trim().max(100).optional().or(z.literal('')),
@@ -42,6 +55,7 @@ export const createCreatureSchema = z.object({
     .max(10),
   motion: z.nativeEnum(Motion).optional(),
   questions: z.array(questionInputSchema).max(20).optional(),
+  photos: z.array(photoInputSchema).max(8, 'Не більше 8 фото').optional(),
 });
 
 export const updateCreatureSchema = createCreatureSchema.partial();
