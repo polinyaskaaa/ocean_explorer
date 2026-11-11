@@ -6,6 +6,11 @@ import type { CreateCreatureInput, UpdateCreatureInput } from './creatures.schem
 
 const oceanSlugs = { select: { slug: true }, orderBy: { sortOrder: 'asc' } } satisfies Prisma.Creature$oceansArgs;
 
+const photoSelect = {
+  select: { url: true, author: true, license: true, sourceUrl: true },
+  orderBy: { sortOrder: 'asc' },
+} satisfies Prisma.Creature$photosArgs;
+
 const publicSelect = {
   id: true,
   name: true,
@@ -20,12 +25,14 @@ const publicSelect = {
   depth: true,
   motion: true,
   oceans: oceanSlugs,
+  photos: photoSelect,
   _count: { select: { questions: true } },
 } satisfies Prisma.CreatureSelect;
 
 const adminInclude = {
   questions: { orderBy: { createdAt: 'asc' } },
   oceans: oceanSlugs,
+  photos: photoSelect,
 } satisfies Prisma.CreatureInclude;
 
 type PublicRow = Prisma.CreatureGetPayload<{ select: typeof publicSelect }>;
@@ -89,7 +96,7 @@ async function resolveOceans(slugs: string[], depth: number) {
 }
 
 export async function createCreature(input: CreateCreatureInput) {
-  const { questions, latinName, oceans, ...fields } = input;
+  const { questions, latinName, oceans, photos, ...fields } = input;
   const connect = await resolveOceans(oceans, fields.depth);
 
   const creature = await prisma.creature.create({
@@ -98,6 +105,7 @@ export async function createCreature(input: CreateCreatureInput) {
       latinName: latinName || null,
       oceans: { connect },
       questions: questions?.length ? { create: questions } : undefined,
+      photos: photos?.length ? { create: photos.map((photo, sortOrder) => ({ ...photo, sortOrder })) } : undefined,
     },
     include: adminInclude,
   });
@@ -108,7 +116,7 @@ export async function createCreature(input: CreateCreatureInput) {
 export async function updateCreature(id: string, input: UpdateCreatureInput) {
   const current = await getCreatureForAdmin(id);
 
-  const { questions, latinName, oceans, ...fields } = input;
+  const { questions, latinName, oceans, photos, ...fields } = input;
 
   const nextDepth = fields.depth ?? current.depth;
   const nextOceans = oceans ?? current.oceans;
@@ -120,6 +128,13 @@ export async function updateCreature(id: string, input: UpdateCreatureInput) {
       await tx.question.deleteMany({ where: { creatureId: id } });
       await tx.question.createMany({
         data: questions.map((q) => ({ ...q, creatureId: id })),
+      });
+    }
+
+    if (photos) {
+      await tx.creaturePhoto.deleteMany({ where: { creatureId: id } });
+      await tx.creaturePhoto.createMany({
+        data: photos.map((photo, sortOrder) => ({ ...photo, sortOrder, creatureId: id })),
       });
     }
 

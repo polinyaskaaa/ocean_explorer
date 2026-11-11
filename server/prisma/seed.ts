@@ -1,7 +1,21 @@
 import { Role } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { prisma } from '../src/lib/prisma';
+import { readFileSync } from 'fs';
+import path from 'path';
 import { seedCreatures, seedOceans, type SeedCreature } from './seed-data';
+
+interface SeedPhoto {
+  url: string;
+  author: string;
+  license: string;
+  sourceUrl: string;
+}
+
+/** Зібрано скриптом scripts/collect-photos.ts з Wikimedia Commons. */
+const photosByLatinName: Record<string, SeedPhoto[]> = JSON.parse(
+  readFileSync(path.resolve(__dirname, 'creature-photos.json'), 'utf8'),
+);
 
 interface BuiltQuestion {
   text: string;
@@ -123,6 +137,9 @@ async function main() {
         depth: creature.depth,
         motion: creature.motion,
         oceans: { connect: creature.oceans.map((slug) => ({ slug })) },
+        photos: {
+          create: (photosByLatinName[creature.latinName] ?? []).map((photo, sortOrder) => ({ ...photo, sortOrder })),
+        },
         questions: { create: questions },
       },
     });

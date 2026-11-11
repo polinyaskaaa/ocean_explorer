@@ -174,7 +174,30 @@ const run = async () => {
     imageUrl: '/creatures/lanternfish.svg',
     depth: 500,
     oceans: ['atlantic'],
+    photos: [{
+      url: 'https://upload.wikimedia.org/test.jpg',
+      author: 'Тестовий автор',
+      license: 'CC BY 4.0',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Test.jpg',
+    }],
   };
+
+  const seededWithPhotos = (await call('/creatures')).json.creatures.filter((c) => c.photos?.length > 0);
+  check('Мешканці з сіду мають справжні фото з автором і ліцензією',
+    seededWithPhotos.length > 20 && seededWithPhotos.every((c) => c.photos.every((p) => p.author && p.license && p.sourceUrl)),
+    `з фото: ${seededWithPhotos.length}`);
+
+  const photoNoAuthor = await call('/admin/creatures', {
+    method: 'POST', token: adminToken,
+    body: { ...baseCreature, photos: [{ ...baseCreature.photos[0], author: '' }] },
+  });
+  check('Фото без автора відхилено (400)', photoNoAuthor.status === 400, `status=${photoNoAuthor.status}`);
+
+  const photoBadUrl = await call('/admin/creatures', {
+    method: 'POST', token: adminToken,
+    body: { ...baseCreature, photos: [{ ...baseCreature.photos[0], url: 'javascript:alert(1)' }] },
+  });
+  check('Фото з не-http посиланням відхилено (400)', photoBadUrl.status === 400, `status=${photoBadUrl.status}`);
 
   const noOceans = await call('/admin/creatures', {
     method: 'POST', token: adminToken, body: { ...baseCreature, oceans: [] },
@@ -215,6 +238,7 @@ const run = async () => {
   check('Манера плавання за замовчуванням — GLIDE', created.json?.creature?.motion === 'GLIDE',
     String(created.json?.creature?.motion));
   const newId = created.json.creature.id;
+  check('Фото збережено разом із мешканцем', created.json?.creature?.photos?.[0]?.author === 'Тестовий автор');
 
   const moveTooDeep = await call(`/admin/creatures/${newId}`, {
     method: 'PUT', token: adminToken, body: { depth: 9000 },
