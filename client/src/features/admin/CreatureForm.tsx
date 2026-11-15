@@ -3,6 +3,7 @@ import {
   MOTION_HINTS,
   MOTION_LABELS,
   type AdminCreature,
+  type CreaturePhoto,
   type CreaturePayload,
   type Motion,
 } from '../../types';
@@ -68,6 +69,10 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
     setOceanSlugs((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
   const [questions, setQuestions] = useState<QuestionDraft[]>(() => initialQuestions(creature));
   const [error, setError] = useState<string | null>(null);
+  const [photos, setPhotos] = useState<CreaturePhoto[]>(() => creature?.photos.map((photo) => ({ ...photo })) ?? []);
+
+  const setPhoto = (index: number, patch: Partial<CreaturePhoto>) =>
+    setPhotos((prev) => prev.map((photo, i) => (i === index ? { ...photo, ...patch } : photo)));
 
   const setField = (field: keyof typeof form, value: string | number) =>
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -99,6 +104,12 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
       return;
     }
 
+    const filledPhotos = photos.filter((photo) => Object.values(photo).some((value) => value.trim() !== ''));
+    if (filledPhotos.some((photo) => Object.values(photo).some((value) => value.trim() === ''))) {
+      setError('У кожного фото мають бути посилання, автор, ліцензія і сторінка джерела — цього вимагають CC-ліцензії.');
+      return;
+    }
+
     if (oceanSlugs.length === 0) {
       setError('Оберіть щонайменше один океан, де живе цей вид.');
       return;
@@ -116,6 +127,12 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
       depth: Number(form.depth),
       motion: form.motion,
       oceans: oceanSlugs,
+      photos: filledPhotos.map((photo) => ({
+        url: photo.url.trim(),
+        author: photo.author.trim(),
+        license: photo.license.trim(),
+        sourceUrl: photo.sourceUrl.trim(),
+      })),
       questions: filled.map((question) => ({
         text: question.text.trim(),
         options: question.options.map((option) => option.trim()),
@@ -258,6 +275,60 @@ export default function CreatureForm({ creature, submitting, onSubmit, onCancel 
           onChange={(event) => setField('description', event.target.value)}
         />
       </div>
+
+      <div className="form-section-title">
+        <h3 style={{ margin: 0 }}>Справжні фото</h3>
+        <span className="badge">{photos.length} з 8</span>
+      </div>
+      <p className="form-hint">
+        Фото показуються в картці мешканця. Для зображень із Wikimedia Commons обовʼязково
+        вкажіть автора, ліцензію та сторінку файлу.
+      </p>
+
+      {photos.map((photo, index) => (
+        <div className="photo-editor" key={index}>
+          <div className="photo-editor__preview">{photo.url && <img src={photo.url} alt="" />}</div>
+          <div className="photo-editor__fields">
+            <input
+              placeholder="URL зображення (https://…)"
+              value={photo.url}
+              onChange={(event) => setPhoto(index, { url: event.target.value })}
+            />
+            <input
+              placeholder="Автор"
+              value={photo.author}
+              onChange={(event) => setPhoto(index, { author: event.target.value })}
+            />
+            <input
+              placeholder="Ліцензія, напр. CC BY-SA 4.0"
+              value={photo.license}
+              onChange={(event) => setPhoto(index, { license: event.target.value })}
+            />
+            <input
+              placeholder="Сторінка джерела (https://commons.wikimedia.org/…)"
+              value={photo.sourceUrl}
+              onChange={(event) => setPhoto(index, { sourceUrl: event.target.value })}
+            />
+          </div>
+          <button
+            type="button"
+            className="btn btn--danger btn--sm"
+            onClick={() => setPhotos((prev) => prev.filter((_, i) => i !== index))}
+          >
+            Видалити
+          </button>
+        </div>
+      ))}
+
+      {photos.length < 8 && (
+        <button
+          type="button"
+          className="btn btn--ghost btn--sm"
+          onClick={() => setPhotos((prev) => [...prev, { url: '', author: '', license: '', sourceUrl: '' }])}
+        >
+          + Додати фото
+        </button>
+      )}
 
       <div className="form-section-title">
         <h3 style={{ margin: 0 }}>Пул питань</h3>

@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { resetQuiz, startQuiz } from '../../store/quizSlice';
 import { formatDepth } from '../../lib/ocean';
 import QuizPanel from '../quiz/QuizPanel';
+import PhotoGallery from './PhotoGallery';
 
 export default function CreatureModal() {
   const dispatch = useAppDispatch();
@@ -52,7 +53,7 @@ export default function CreatureModal() {
 
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" aria-label={creature.name} onClick={close}>
-      <div className="modal" onClick={(event) => event.stopPropagation()}>
+      <div className="modal frame" onClick={(event) => event.stopPropagation()}>
         <button type="button" className="modal__close" onClick={close} aria-label="Закрити">
           ×
         </button>
@@ -76,6 +77,10 @@ export default function CreatureModal() {
             </div>
           ))}
         </dl>
+
+        <div className="modal__section">
+          <PhotoGallery name={creature.name} photos={creature.photos} />
+        </div>
 
         <div className="modal__section">
           {!user ? (

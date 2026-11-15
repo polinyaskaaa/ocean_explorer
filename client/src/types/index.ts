@@ -37,6 +37,13 @@ export interface Ocean {
   creatureCount: number;
 }
 
+export interface CreaturePhoto {
+  url: string;
+  author: string;
+  license: string;
+  sourceUrl: string;
+}
+
 export interface Creature {
   id: string;
   name: string;
@@ -51,6 +58,7 @@ export interface Creature {
   depth: number;
   motion: Motion;
   oceans: string[];
+  photos: CreaturePhoto[];
   questionCount: number;
 }
 
@@ -119,5 +127,6 @@ export interface CreaturePayload {
   depth: number;
   motion: Motion;
   oceans: string[];
+  photos: CreaturePhoto[];
   questions: { text: string; options: string[]; correctIndex: number }[];
 }
