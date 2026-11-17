@@ -30,8 +30,10 @@ export default function Header() {
   return (
     <header className="header">
       <Link to="/" className="header__logo">
-        <span aria-hidden="true">🌊</span>
-        Deep Ocean Explorer
+        <span className="header__logo-mark">Deep Ocean Explorer</span>
+        <span className="header__logo-meta" aria-hidden="true">
+          журнал занурень
+        </span>
       </Link>
 
       <nav className="header__nav">
@@ -55,7 +57,7 @@ export default function Header() {
         {user ? (
           <>
             <span className={`score-badge ${bump ? 'score-badge--bump' : ''}`} title="Загальний рахунок">
-              <span aria-hidden="true">⭐</span>
+              <span className="score-badge__label">бали</span>
               <span className="score-badge__value">{score}</span>
             </span>
             <span className="user-chip">

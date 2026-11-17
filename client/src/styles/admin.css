@@ -55,10 +55,11 @@
 
 .badge {
   display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -121,6 +122,13 @@
 
 .option-row input[type='text'] {
   flex: 1;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: rgba(235, 230, 217, 0.04);
+  color: var(--paper);
+  font: inherit;
+  font-size: 15px;
 }
 
 .option-row__radio {
@@ -133,7 +141,7 @@
 }
 
 .option-row__radio input {
-  accent-color: var(--accent);
+  accent-color: var(--signal);
   width: 16px;
   height: 16px;
 }
@@ -154,35 +162,10 @@
   margin: -8px 0 14px;
 }
 
-.auth-card {
-  width: min(430px, 100%);
-}
 
-.auth-card h1 {
-  font-size: 26px;
-}
 
-.auth-card__switch {
-  margin: 18px 0 0;
-  text-align: center;
-  font-size: 15px;
-  color: var(--text-muted);
-}
 
-.auth-demo {
-  margin-top: 18px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px dashed var(--border);
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
 
-.auth-demo code {
-  color: var(--accent);
-  font-size: 13px;
-}
 
 @media (max-width: 720px) {
   .admin-table thead {
@@ -265,9 +248,62 @@
 .ocean-tag {
   display: inline-block;
   margin: 2px 4px 2px 0;
-  padding: 2px 8px;
+  padding: 1px 6px;
   border: 1px solid var(--ocean-accent, var(--border));
-  border-radius: 999px;
-  font-size: 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--ocean-accent, var(--text-muted));
+}
+
+.photo-editor {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+
+.photo-editor__preview {
+  width: 96px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ink-3);
+}
+
+.photo-editor__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.photo-editor__fields input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: rgba(235, 230, 217, 0.04);
+  color: var(--paper);
+  font: inherit;
+  font-size: 14px;
+}
+
+.photo-editor__fields input:focus {
+  outline: none;
+  border-bottom-color: var(--signal);
+}
+
+.photo-editor__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.option-row input[type='text']:focus {
+  outline: none;
+  border-bottom-color: var(--signal);
 }
