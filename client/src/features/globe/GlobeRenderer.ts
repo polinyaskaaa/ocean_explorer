@@ -7,7 +7,7 @@ const TEXTURES = {
   clouds: '/textures/globe-clouds.webp',
 };
 
-const CAMERA_Z = 4.2;
+const CAMERA_Z = 3.6;
 const CAMERA_Z_DIVE = 1.75;
 const ATMOSPHERE_RADIUS = 1.14;
 const MAX_TILT = 1.15;
@@ -195,6 +195,8 @@ export class GlobeRenderer {
   private tilt = 0.18;
   private tiltTarget = this.tilt;
   private cameraZTarget = CAMERA_Z;
+  /** Скільки пікселів праворуч і знизу закриває панель — глобус центрується у вільній частині. */
+  private inset = { right: 0, bottom: 0 };
 
   private pointerHover: string | null = null;
   private externalHover: string | null = null;
@@ -314,10 +316,15 @@ export class GlobeRenderer {
     this.labels = labels;
   }
 
-  /** Підсвітити океан ззовні (наведення на картку в списку) і повернути його до глядача. */
-  highlight(slug: string | null) {
+  /** Обраний океан: лишається підсвіченим і повертається до глядача; null — зняти вибір. */
+  select(slug: string | null) {
     this.externalHover = slug;
     if (slug) this.lookAt(slug);
+    else this.lastInteraction = performance.now();
+  }
+
+  setInset(right: number, bottom: number) {
+    this.inset = { right, bottom };
   }
 
   /** Анімація «пірнання»: океан до центру, камера впритул. Повертає проміс завершення. */
@@ -472,7 +479,19 @@ export class GlobeRenderer {
     const ease = 1 - Math.exp(-dt * (this.locked ? 4.5 : 7));
     this.spin += (this.spinTarget - this.spin) * ease;
     this.tilt += (this.tiltTarget - this.tilt) * ease;
-    this.camera.position.z += (this.cameraZTarget - this.camera.position.z) * (1 - Math.exp(-dt * 3.2));
+    const cameraEase = 1 - Math.exp(-dt * 3.2);
+    this.camera.position.z += (this.cameraZTarget - this.camera.position.z) * cameraEase;
+
+    // Зсув камери, щоб центр глобуса опинився посередині частини екрана, не закритої панеллю.
+    const { clientWidth: width, clientHeight: height } = this.container;
+    if (width && height) {
+      const halfHeight = (this.camera.position.z * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))) / this.camera.zoom;
+      const halfWidth = halfHeight * this.camera.aspect;
+      const targetX = (this.inset.right / width) * halfWidth;
+      const targetY = -(this.inset.bottom / height) * halfHeight;
+      this.camera.position.x += (targetX - this.camera.position.x) * cameraEase;
+      this.camera.position.y += (targetY - this.camera.position.y) * cameraEase;
+    }
     this.spinGroup.rotation.y = this.spin;
     this.tiltGroup.rotation.x = this.tilt;
     this.clouds.rotation.y += dt * 0.012;
