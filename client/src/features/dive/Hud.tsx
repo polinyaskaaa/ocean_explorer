@@ -10,7 +10,7 @@ export default function Hud() {
   const progress = Math.min(100, (depth / model.maxDepth) * 100);
 
   return (
-    <aside className="hud" aria-live="polite">
+    <aside className="hud frame" aria-live="polite">
       <div className="hud__zone">{above ? 'Поверхня' : zone.name}</div>
       <div className="hud__zone-sub">{above ? 'Над водою' : zone.subtitle}</div>
 

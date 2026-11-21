@@ -1,184 +1,302 @@
-.oceans,
-.oceans-home {
-  --ocean-accent: var(--accent);
+[data-ocean] {
+  --ocean-accent: var(--sea);
 }
 
 [data-ocean='pacific'] {
-  --ocean-accent: #4fb4f0;
+  --ocean-accent: #6cb8e8;
 }
 
 [data-ocean='atlantic'] {
-  --ocean-accent: #46d8e0;
+  --ocean-accent: #5fcfd4;
 }
 
 [data-ocean='indian'] {
-  --ocean-accent: #5ee6c0;
+  --ocean-accent: #6fdcbc;
 }
 
 [data-ocean='southern'] {
-  --ocean-accent: #a9c8ff;
+  --ocean-accent: #b0c6f2;
 }
 
 [data-ocean='arctic'] {
-  --ocean-accent: #c7f0ff;
+  --ocean-accent: #cfe9f2;
 }
 
-.oceans__head {
-  max-width: 640px;
-  margin-bottom: 28px;
-}
-
-.oceans__head h1 {
-  margin-bottom: 8px;
-}
-
-.oceans__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ocean-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: 100%;
-  padding: 20px 20px 18px;
+body.is-explorer {
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
-.ocean-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--ocean-accent);
-  opacity: 0.8;
-}
+/* ---------- Стартовий екран: планета на весь екран ---------- */
 
-.ocean-card:hover,
-.ocean-card:focus-visible,
-.ocean-card--active {
-  border-color: var(--ocean-accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-
-.ocean-card__name {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.ocean-card__description {
-  flex: 1;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-.ocean-card__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  font-size: 13px;
-  color: var(--ocean-accent);
-}
-
-.ocean-card__progress {
-  color: var(--warning);
-}
-
-/* ---------- Стартовий екран із глобусом ---------- */
-
-.oceans-home {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
-  height: 100vh;
-  padding-top: var(--header-height);
+.explorer {
+  position: fixed;
+  inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 60% 70% at 32% 52%, rgba(26, 78, 140, 0.35), transparent 70%),
-    radial-gradient(ellipse 80% 60% at 80% 10%, rgba(70, 40, 120, 0.18), transparent 70%),
-    #020814;
+    radial-gradient(ellipse 70% 80% at 50% 55%, rgba(30, 70, 110, 0.32), transparent 70%),
+    var(--ink);
 }
 
-.oceans-home__globe {
-  position: relative;
-  min-height: 0;
+.explorer__globe {
+  position: absolute;
+  inset: 0;
 }
 
-.oceans-home__hint {
+.explorer__intro {
+  position: absolute;
+  top: calc(var(--header-height) + 32px);
+  left: 32px;
+  max-width: 360px;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.explorer__intro h1 {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-style: italic;
+}
+
+.explorer--open .explorer__intro {
+  opacity: 0;
+}
+
+.explorer__hint {
   position: absolute;
   left: 50%;
-  bottom: 22px;
+  bottom: 24px;
   margin: 0;
   transform: translateX(-50%);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
   white-space: nowrap;
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
-.oceans-home__panel {
-  min-height: 0;
-  padding: 36px 32px 40px 8px;
-  overflow-y: auto;
-  transition:
-    opacity 0.4s ease,
-    transform 0.5s ease;
+.explorer--open .explorer__hint,
+.explorer--diving .explorer__hint {
+  opacity: 0;
 }
 
-.oceans-home__panel .oceans__list {
-  grid-template-columns: 1fr;
-  gap: 12px;
+/*
+ * Список океанів для клавіатури й на випадок, коли WebGL недоступний. Поки є глобус,
+ * список з'являється лише тоді, коли в нього потрапляє фокус.
+ */
+.explorer__list {
+  position: absolute;
+  left: 32px;
+  bottom: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(560px, calc(100% - 64px));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
-.oceans-home__panel .ocean-card {
-  padding: 16px 18px 14px;
+.explorer__list:focus-within,
+.explorer__list--visible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.oceans-home__panel .ocean-card__name {
-  font-size: 18px;
+.explorer__list--visible {
+  top: calc(var(--header-height) + 150px);
+  bottom: auto;
 }
 
-.oceans-home__curtain {
+.explorer__list button {
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  background: rgba(6, 17, 27, 0.7);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.explorer__list button:hover,
+.explorer__list button.is-active {
+  border-color: var(--ocean-accent);
+  color: var(--ocean-accent);
+}
+
+.explorer__curtain {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: radial-gradient(circle at 38% 52%, var(--ocean-accent), #0a3a6a 45%, #04162c 100%);
+  background: radial-gradient(circle at 50% 50%, var(--ocean-accent), #0a3a6a 45%, #04162c 100%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s ease 0.5s;
 }
 
-.oceans-home--diving .oceans-home__curtain {
+.explorer--diving .explorer__curtain {
   opacity: 1;
 }
 
-.oceans-home--diving .oceans-home__panel {
-  opacity: 0;
-  transform: translateX(40px);
+/* ---------- Панель обраного океану ---------- */
+
+.ocean-panel {
+  position: absolute;
+  top: calc(var(--header-height) + 20px);
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
+  width: min(420px, calc(100% - 40px));
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 24px;
+  overflow-y: auto;
+  --tick: var(--ocean-accent);
+  --frame-fill: rgba(6, 17, 27, 0.86);
+  backdrop-filter: blur(14px);
+  animation: panel-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.oceans-home--diving .oceans-home__hint {
-  opacity: 0;
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
 }
+
+.explorer--diving .ocean-panel {
+  opacity: 0;
+  transform: translateX(28px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.ocean-panel .eyebrow {
+  color: var(--ocean-accent);
+}
+
+.ocean-panel h2 {
+  margin-bottom: 14px;
+  padding-right: 36px;
+  font-size: clamp(30px, 3vw, 40px);
+}
+
+.ocean-panel__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--paper);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ocean-panel__close:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.ocean-panel__description {
+  color: var(--paper-dim);
+  font-size: 15px;
+}
+
+.ocean-panel__facts {
+  margin: 6px 0 22px;
+}
+
+.ocean-panel__facts div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.ocean-panel__facts dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+.ocean-panel__facts dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.ocean-panel__life ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ocean-panel__life li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: rgba(235, 230, 217, 0.03);
+}
+
+.ocean-panel__life img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ocean-panel__more {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--paper-dim);
+}
+
+.ocean-panel__progress {
+  position: relative;
+  margin-top: 20px;
+  padding-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  border-bottom: 1px solid var(--line);
+}
+
+.ocean-panel__progress i {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--signal);
+}
+
+.ocean-panel__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.ocean-panel__actions .btn:first-child {
+  flex: 1;
+}
+
+/* ---------- Глобус ---------- */
 
 .globe {
   position: absolute;
@@ -193,7 +311,7 @@
   cursor: grab;
   opacity: 0;
   transition: opacity 0.8s ease;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .globe--ready .globe__canvas {
@@ -208,18 +326,17 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(62vh, 70%);
+  width: min(86vh, 86vw);
   aspect-ratio: 1;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 35% 35%, #1f6aa8, #0b2f5c 60%, #061a33);
-  box-shadow: 0 0 80px rgba(70, 150, 255, 0.25);
+  background: radial-gradient(circle at 35% 35%, #1f5f92, #0b2a4f 60%, #061a2f);
   animation: globe-breathe 2.4s ease-in-out infinite;
 }
 
 @keyframes globe-breathe {
   50% {
-    box-shadow: 0 0 120px rgba(70, 150, 255, 0.4);
+    opacity: 0.8;
   }
 }
 
@@ -229,90 +346,57 @@
   pointer-events: none;
 }
 
+/* Підпис обраного океану — виноска з лінією, як на навігаційній карті. */
 .globe__label {
   position: absolute;
   top: 0;
   left: 0;
-  padding: 4px 10px;
-  border: 1px solid color-mix(in srgb, var(--ocean-accent) 55%, transparent);
-  border-radius: 999px;
-  background: rgba(3, 14, 30, 0.62);
-  backdrop-filter: blur(3px);
-  color: var(--ocean-accent);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  border: 1px solid var(--ocean-accent);
+  background: rgba(6, 17, 27, 0.78);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
   white-space: nowrap;
   opacity: 0;
-  cursor: pointer;
+  pointer-events: none !important;
   will-change: transform, opacity;
 }
 
-.globe__label:hover,
-.globe__label:focus-visible {
-  background: rgba(3, 14, 30, 0.85);
-  outline: none;
-}
-
-.globe__tooltip {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 200px;
-  padding: 10px 14px;
-  border: 1px solid color-mix(in srgb, var(--ocean-accent) 60%, transparent);
-  border-radius: var(--radius-sm);
-  background: rgba(4, 16, 32, 0.9);
-  box-shadow: var(--shadow);
-  font-size: 13px;
-  color: var(--text-muted);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
-}
-
-.globe__tooltip--visible {
-  opacity: 1;
-}
-
-.globe__tooltip strong {
-  font-size: 15px;
-  color: var(--ocean-accent);
-}
-
-.globe__tooltip-progress {
-  color: var(--warning);
-}
-
-.globe__tooltip em {
-  margin-top: 4px;
-  font-style: normal;
-  font-size: 12px;
-  color: var(--text);
-}
-
-@media (max-width: 900px) {
-  .oceans-home {
-    grid-template-columns: 1fr;
-    grid-template-rows: 58vh auto;
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
+@media (max-width: 820px) {
+  .explorer__intro {
+    top: calc(var(--header-height) + 18px);
+    left: 18px;
   }
 
-  .oceans-home__panel {
-    padding: 8px 20px 40px;
-    overflow: visible;
+  .explorer__list {
+    left: 18px;
   }
 
-  .oceans-home__panel .oceans__list {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  .ocean-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 62vh;
+    padding: 22px 20px 20px;
+    animation-name: sheet-in;
   }
+
+  .ocean-panel__facts div {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+
+  .explorer--diving .ocean-panel {
+    transform: translateY(28px);
+  }
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
