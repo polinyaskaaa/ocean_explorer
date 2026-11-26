@@ -47,14 +47,9 @@ export default function LogbookShowcase() {
   if (!creature) return <div className="logbook logbook--empty" aria-hidden="true" />;
 
   const photo = creature.photos[0];
-  const entry = String(index + 1).padStart(3, '0');
 
   return (
     <figure className="logbook" aria-label={`Із журналу занурень: ${creature.name}`}>
-      <p className="eyebrow">
-        Із журналу занурень <span>запис {entry}</span>
-      </p>
-
       <div className="logbook__photo frame">
         <img key={photo.url} src={photo.url} alt={creature.name} />
         <span className="logbook__depth">{formatDepth(creature.depth)}</span>
