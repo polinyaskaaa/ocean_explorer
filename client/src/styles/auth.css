@@ -10,50 +10,11 @@
 }
 
 /* Шкала глибин: від поверхні до найглибшого дна — як лінійка на борту судна. */
-.auth__gauge {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  min-height: 420px;
-  max-height: 640px;
-}
 
-.auth__scale {
-  position: relative;
-  flex: 1;
-  margin: 8px 0 24px 4px;
-  border-left: 1px solid var(--line-strong);
-  background: repeating-linear-gradient(180deg, var(--line) 0 1px, transparent 1px 5%) left / 8px 100% no-repeat;
-}
 
-.auth__mark {
-  --ocean-accent: var(--paper-dim);
-  position: absolute;
-  left: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--paper-dim);
-  white-space: nowrap;
-}
 
-.auth__mark i {
-  width: 22px;
-  height: 1px;
-  background: var(--ocean-accent);
-}
 
-.auth__mark--surface {
-  color: var(--paper-faint);
-}
 
-.auth__mark[data-ocean] {
-  color: var(--paper);
-}
 
 .auth__form {
   padding: 36px 36px 30px;
@@ -88,7 +49,7 @@
     gap: 28px;
   }
 
-  .auth__gauge {
+  .logbook {
     display: none;
   }
 
@@ -97,7 +58,101 @@
   }
 }
 
-.auth__mark span {
-  display: inline-block;
-  transform: translateY(var(--shift, 0));
+/* «Із журналу занурень»: справжнє фото мешканця, що змінюється само. */
+.logbook {
+  position: relative;
+  margin: 0;
+  max-width: 520px;
+}
+
+.logbook--empty {
+  min-height: 420px;
+}
+
+.logbook .eyebrow span {
+  margin-left: auto;
+  color: var(--paper-faint);
+}
+
+.logbook__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 10px;
+  --frame-fill: var(--ink-2);
+}
+
+.logbook__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: logbook-in 0.9s ease;
+}
+
+.logbook__depth {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  padding: 3px 8px;
+  background: rgba(6, 17, 27, 0.82);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.logbook__caption {
+  margin-top: 18px;
+  animation: logbook-in 0.9s ease;
+}
+
+.logbook__caption h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-style: italic;
+}
+
+.logbook__latin {
+  margin: 2px 0 12px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--paper-dim);
+}
+
+.logbook__fact {
+  margin: 0 0 12px;
+  color: var(--paper-dim);
+  font-size: 15px;
+}
+
+.logbook__credit {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--paper-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logbook__timer {
+  position: absolute;
+  left: 0;
+  bottom: -14px;
+  height: 1px;
+  width: 100%;
+  background: var(--signal);
+  transform-origin: left;
+  animation: logbook-timer linear forwards;
+}
+
+@keyframes logbook-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes logbook-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }

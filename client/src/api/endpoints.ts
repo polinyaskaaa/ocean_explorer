@@ -28,6 +28,7 @@ export const oceansApi = {
 export const creaturesApi = {
   list: (oceanSlug: string) =>
     request<{ creatures: Creature[] }>(`/creatures?ocean=${encodeURIComponent(oceanSlug)}`, { auth: false }),
+  all: () => request<{ creatures: Creature[] }>('/creatures', { auth: false }),
 };
 
 export const quizApi = {
